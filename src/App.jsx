@@ -2,6 +2,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { flushSync } from "react-dom";
 import Definition from "./Definition";
 import { Decks, Session } from "./Flashcards";
+import Install from "./Install";
 import Mountain from "./Mountain";
 import Practice from "./Practice";
 import SimilarTable from "./SimilarTable";
@@ -20,6 +21,8 @@ function speak(text) {
   const voice = new SpeechSynthesisUtterance(text);
   voice.lang = "en-US";
   voice.rate = 0.82;
+  // Some browser voices only work online.
+  if (!navigator.onLine) voice.voice = window.speechSynthesis.getVoices().find((entry) => entry.localService && entry.lang.startsWith("en")) ?? null;
   window.speechSynthesis.speak(voice);
 }
 
@@ -231,6 +234,7 @@ export default function App() {
   const onKeyDown = useEffectEvent((event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || resetting) return;
     const { target } = event;
+    if (target.closest?.(".confirm")) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (target.matches?.("textarea, select, input[type=search]")) {
       if (key === "Escape" && target.id === "note") setOpen(false);
@@ -285,7 +289,7 @@ export default function App() {
     <div className="app">
       <header className="site-header">
         <span className="brand"><Icon name="mountain" size={22} /> WordPeak</span>
-        <span>Progress is saved in this browser</span>
+        <Install />
       </header>
 
       <main>

@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
-
 :root {
   --ink: #17233a;
   --muted: #59677f;
@@ -16,7 +14,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font: 15px/1.5 "DM Sans", system-ui, sans-serif; }
+body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font: 15px/1.5 "DM Sans Variable", system-ui, sans-serif; }
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding-left: 20px; }
 
@@ -28,9 +26,12 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
 button.danger { border-color: var(--forgot); background: var(--forgot); color: #fff; }
 :focus-visible { outline: 3px solid rgba(47, 85, 200, .4); outline-offset: 1px; }
-kbd { min-width: 20px; padding: 0 5px; border: 1px solid #c3cddf; border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/18px "DM Sans", system-ui, sans-serif; text-align: center; }
+kbd { min-width: 20px; padding: 0 5px; border: 1px solid #c3cddf; border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/18px "DM Sans Variable", system-ui, sans-serif; text-align: center; }
 
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 40px); background: var(--accent); color: #fff; font-size: 13px; }
+.site-header > button { border-color: rgba(255, 255, 255, .55); background: transparent; }
+.site-header > button:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, .12); }
+.site-header > button:focus-visible { outline-color: #fff; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; }
 main { max-width: 1400px; margin: 0 auto; padding: 28px clamp(12px, 3vw, 40px) 80px; }
 h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
@@ -116,6 +117,12 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
 .note textarea { min-height: 70px; padding: 9px 11px; border: 1px solid #c3cddf; border-radius: 8px; font-weight: 400; resize: vertical; }
 .fine-print { margin-top: 6px; color: var(--muted); font-size: 12px; }
 .confirm { width: min(420px, calc(100vw - 24px)); }
+.install { color: var(--ink); font-size: 15px; }
+.install dl { margin: 14px 0; }
+.install dt { font-weight: 600; }
+.install dd { margin: 0 0 10px; }
+.install-ready { display: flex; align-items: center; gap: 6px; color: var(--known); font-weight: 500; }
+.install-ready svg { flex: none; }
 .confirm h2 { margin-bottom: 6px; font-size: 20px; }
 
 .similar-table { width: 100%; border-collapse: collapse; }
@@ -200,7 +207,7 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
   .set-known::after { content: " known"; }
 }
 @media (max-width: 640px) {
-  .site-header > span:last-child, .arrows, .search kbd, .definition kbd, .flashcard kbd { display: none; }
+  .saved-note, .arrows, .search kbd, .definition kbd, .flashcard kbd { display: none; }
   .resets { margin-left: 0; }
   .keys { flex-wrap: nowrap; overflow-x: auto; margin: 0 -8px; padding: 2px 8px; scrollbar-width: none; }
   .keys button { flex: none; min-height: 40px; }

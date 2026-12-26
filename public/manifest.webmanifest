@@ -1,0 +1,15 @@
+{
+  "name": "WordPeak – GRE Vocab Mountain",
+  "short_name": "WordPeak",
+  "description": "Learn 959 GRE words with daily grading, picture flashcards and practice questions. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2f55c8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
