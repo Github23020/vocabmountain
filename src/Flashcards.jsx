@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Meaning } from "./Definition";
 import { Icon } from "./ui";
 
@@ -34,7 +35,8 @@ export function Decks({ day, columns, bookmarked, toReview, grades, onStart }) {
   );
 }
 
-export function Session({ session, word, grade, actions, onFlip, onExit, forgotten, onRepeat }) {
+export function Session({ day, session, word, grade, actions, onFlip, onHint, onExit, forgotten, onRepeat }) {
+  const flipButton = useRef(null);
   const total = session.words.length;
   if (!word) {
     return (
@@ -58,8 +60,20 @@ export function Session({ session, word, grade, actions, onFlip, onExit, forgott
       {/* A new key per word moves focus back to the card, so Space flips it instead of repeating the last grade. */}
       <div key={word.id} className="flashcard" data-grade={grade} onClick={onFlip}>
         <strong>{word.word}</strong>
-        <div aria-live="polite">{session.flipped && <Meaning word={word} />}</div>
-        <button type="button" autoFocus>{session.flipped ? "Hide" : "Show"} meaning <kbd>Space</kbd></button>
+        {(session.flipped || session.hint) && (
+          <figure className="picture">
+            <span aria-hidden={session.flipped}>{word.picture}</span>
+            {session.flipped && <figcaption>{word.line}</figcaption>}
+          </figure>
+        )}
+        <div aria-live="polite">{session.flipped && <Meaning word={word} day={day} />}</div>
+        <div className="card-buttons">
+          {!session.flipped && !session.hint && (
+            // Focus goes to the flip button, so Space still turns the card.
+            <button type="button" onClick={(event) => { event.stopPropagation(); flipButton.current.focus(); onHint(); }}>Picture hint <kbd>P</kbd></button>
+          )}
+          <button type="button" autoFocus ref={flipButton}>{session.flipped ? "Hide" : "Show"} meaning <kbd>Space</kbd></button>
+        </div>
       </div>
       <div className="session-actions">
         <button type="button" onClick={actions.previous} disabled={session.at === 0} aria-label="Previous card"><Icon name="arrowLeft" /></button>

@@ -3,9 +3,11 @@ import { flushSync } from "react-dom";
 import Definition from "./Definition";
 import { Decks, Session } from "./Flashcards";
 import Mountain from "./Mountain";
+import Practice from "./Practice";
+import SimilarTable from "./SimilarTable";
 import * as storage from "./storage";
 import { Dialog, Icon, Select, Toggle } from "./ui";
-import { buildColumns, cellId, FILTERS, groups, ORDERS } from "./words";
+import { allWords, buildColumns, cellId, entryId, FILTERS, groups, latestGrades, ORDERS, similarSets, tagsOn, wordNamed } from "./words";
 import "./App.css";
 
 const LAST_DAY = groups.length;
@@ -36,10 +38,12 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("mountain");
   const [session, setSession] = useState(null);
+  const [picked, setPicked] = useState(null); // the word chosen in the similar words table
   const [resetting, setResetting] = useState(null);
   const searchRef = useRef(null);
 
   const grades = allGrades[day];
+  const latest = latestGrades(allGrades);
   const previousGrades = settings.showPrevious ? allGrades[day - 1] : undefined;
   const dayWords = columns.flatMap((column) => column.words);
   const known = dayWords.filter((word) => grades[word.id] === "g").length;
@@ -64,28 +68,56 @@ export default function App() {
   const foundAt = visibleWords.findIndex((word) => word.id === focus.id);
   const focusAt = foundAt >= 0 ? foundAt : Math.max(0, Math.min(focus.position, visibleWords.length - 1));
 
-  const current = tab === "mountain" ? visibleWords[focusAt] : session?.words[session.at];
+  const tableSets = similarSets.filter((set) => !query || set.meaning.includes(query) || set.words.some((entry) => entry.word.includes(query)));
+  const tableEntries = tableSets.flatMap((set) => set.words.map((entry) => ({ set: set.number, word: entry.word })));
+
+  const current = {
+    mountain: visibleWords[focusAt],
+    cards: session?.words[session.at],
+    similar: picked && wordNamed.get(picked.word),
+  }[tab];
 
   useEffect(() => {
     if (focus.moved) document.getElementById(cellId(focus.id))?.focus();
   }, [focus]);
+  useEffect(() => {
+    if (picked?.moved) document.getElementById(entryId(picked))?.focus();
+  }, [picked]);
 
   function focusWord(word) {
     setFocus({ id: word.id, position: visibleWords.indexOf(word), moved: true });
     if (settings.closeOnMove) setOpen(false);
   }
+  function pickSimilar(name) {
+    if (tab === "similar") {
+      setSearch("");
+      setPicked({ set: current.similar.find((set) => set.words.some((entry) => entry.word === name)).number, word: name, moved: true });
+      return;
+    }
+    const word = dayWords.find((entry) => entry.word === name);
+    setFilter("all");
+    setSearch("");
+    setFocus({ id: word.id, position: dayWords.indexOf(word), moved: true });
+  }
   function step(direction) {
     if (tab === "cards") {
       const at = Math.max(0, session.at + direction);
-      setSession({ ...session, at, flipped: false });
+      setSession({ ...session, at, flipped: false, hint: false });
       if (settings.closeOnMove || at >= session.words.length) setOpen(false);
+      return;
+    }
+    if (tab === "similar") {
+      const at = tableEntries.findIndex((entry) => entry.set === picked.set && entry.word === picked.word);
+      const entry = tableEntries[at + direction];
+      if (entry) setPicked({ ...entry, moved: true });
+      if (settings.closeOnMove) setOpen(false);
       return;
     }
     const next = visibleWords[focusAt + direction];
     if (next) focusWord(next);
   }
   function sideStep(direction) {
-    if (tab === "cards") return step(direction);
+    if (tab !== "mountain") return step(direction);
     const from = visibleColumns.findIndex((column) => column.words.includes(current));
     const words = visibleColumns[from + direction]?.words;
     if (words) focusWord(words[Math.min(visibleColumns[from].words.indexOf(current), words.length - 1)]);
@@ -114,12 +146,27 @@ export default function App() {
   function changeTab(value) {
     setTab(value);
     setOpen(false);
+    setPicked(null);
   }
 
   // Remember where the word sits, so focus lands on its neighbor if a filter drops it.
   const holdPlace = () => { if (tab === "mountain") setFocus({ id: current.id, position: focusAt }); };
 
+  // Outside a day's mountain, a grade replaces the word's most recent one.
+  function gradeLatest(words, value) {
+    const next = { ...allGrades };
+    for (const { id } of words) {
+      const last = latest[id]?.day ?? day;
+      const on = value ? Math.max(day, last) : last;
+      next[on] = { ...next[on] };
+      if (value) next[on][id] = value;
+      else delete next[on][id];
+      storage.saveGrades(on, next[on]);
+    }
+    setAllGrades(next);
+  }
   function grade(value) {
+    if (tab === "similar") return gradeLatest([current], value);
     const next = { ...grades };
     if (value) next[current.id] = value;
     else delete next[current.id];
@@ -152,6 +199,7 @@ export default function App() {
     else openDefinition();
   }
   const flipCard = () => setSession({ ...session, flipped: !session.flipped });
+  const showHint = () => setSession({ ...session, hint: true });
 
   function startSession(title, words) {
     const ungraded = words.filter((word) => !grades[word.id]);
@@ -189,7 +237,7 @@ export default function App() {
       return;
     }
     if (target.type === "range" && key.startsWith("Arrow")) return;
-    if (key === "/" && tab === "mountain" && !open) {
+    if (key === "/" && (tab === "mountain" || tab === "similar") && !open) {
       event.preventDefault();
       searchRef.current?.focus();
       return;
@@ -209,6 +257,7 @@ export default function App() {
       n: writeNote,
     };
     if (open) shortcuts.Escape = () => setOpen(false);
+    if (tab === "cards") shortcuts.p = showHint;
     if (tab === "cards" && target === document.body) shortcuts[" "] = flipCard;
     if (!shortcuts[key]) return;
     event.preventDefault();
@@ -267,12 +316,12 @@ export default function App() {
           <input className="day-slider" type="range" min="1" max={LAST_DAY} value={day} onChange={(event) => changeDay(event.target.value)} aria-label="Day" />
 
           <div className="sticky">
-            <div className="keys">
+            {tab !== "practice" && <div className="keys">
               <span className="arrows" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
               {keys.map(([key, label, action]) => (
                 <button key={key} type="button" data-key={key} disabled={!current} onClick={action}><kbd>{key}</kbd> {label}</button>
               ))}
-            </div>
+            </div>}
             <div className="progress">
               <span className="known">{known} known</span>
               <span className="forgot">{forgotten.length} to review</span>
@@ -296,7 +345,9 @@ export default function App() {
           <div className="tabs">
             <button type="button" aria-pressed={tab === "mountain"} onClick={() => changeTab("mountain")}><Icon name="mountain" size={16} /> Mountain</button>
             <button type="button" aria-pressed={tab === "cards"} onClick={() => changeTab("cards")}><Icon name="cards" size={16} /> Flashcards</button>
-            {tab === "mountain" && (
+            <button type="button" aria-pressed={tab === "similar"} onClick={() => changeTab("similar")}><Icon name="list" size={16} /> Similar words</button>
+            <button type="button" aria-pressed={tab === "practice"} onClick={() => changeTab("practice")}><Icon name="target" size={16} /> Practice</button>
+            {(tab === "mountain" || tab === "similar") && (
               <label className="search">
                 <Icon name="search" size={15} />
                 <input
@@ -313,8 +364,11 @@ export default function App() {
             )}
           </div>
 
+          {tab === "mountain" && visibleWords.some((word) => tagsOn(word, day).length) && (
+            <p className="tag-help">Words with the same <span className="tag">≈ number</span> mean the same thing. Pick one and its matches get a dashed outline.</p>
+          )}
           {tab === "mountain" && visibleWords.length > 0 && (
-            <Mountain columns={visibleColumns} grades={grades} previousGrades={previousGrades} focusedId={current.id} bookmarks={bookmarks} notes={notes} onPick={pickWord} />
+            <Mountain day={day} columns={visibleColumns} grades={grades} previousGrades={previousGrades} focusedId={current.id} bookmarks={bookmarks} notes={notes} onPick={pickWord} />
           )}
           {tab === "mountain" && !visibleWords.length && (
             <div className="empty">
@@ -322,26 +376,37 @@ export default function App() {
               <button type="button" onClick={() => { setFilter("all"); setSearch(""); }}>Show all words</button>
             </div>
           )}
+          {tab === "similar" && (
+            <>
+              <p className="tag-help">{tableSets.length} {tableSets.length === 1 ? "set" : "sets"} of words that mean the same thing. Click a word for its definition; green ones are memorized.</p>
+              <SimilarTable sets={tableSets} latest={latest} picked={picked} onPick={(entry) => { setPicked(entry); setOpen(true); }} />
+            </>
+          )}
+          {tab === "practice" && (
+            <Practice memorized={allWords.filter((word) => latest[word.id]?.value === "g")} day={day} onForgot={(words) => gradeLatest(words, "r")} onOpenMountain={() => changeTab("mountain")} />
+          )}
           {tab === "cards" && !session && (
             <Decks day={day} columns={columns} toReview={forgotten} bookmarked={dayWords.filter((word) => bookmarks.includes(word.word))} grades={grades} onStart={startSession} />
           )}
           {tab === "cards" && session && (
             <Session
+              day={day}
               session={session}
               word={current}
               grade={current && grades[current.id]}
               actions={actions}
               forgotten={session.words.filter((word) => grades[word.id] === "r")}
               onFlip={flipCard}
+              onHint={showHint}
               onExit={() => { setSession(null); setOpen(false); }}
-              onRepeat={(words) => setSession({ ...session, words, at: 0, flipped: false })}
+              onRepeat={(words) => setSession({ ...session, words, at: 0, flipped: false, hint: false })}
             />
           )}
         </div>
       </main>
 
       {open && current && (
-        <Definition word={current} grade={grades[current.id]} note={notes[current.word] ?? ""} bookmarked={bookmarks.includes(current.word)} center={settings.center} actions={actions} onClose={() => setOpen(false)} />
+        <Definition word={current} day={tab === "similar" ? LAST_DAY : day} onPickSimilar={tab === "cards" ? undefined : pickSimilar} grade={tab === "similar" ? latest[current.id]?.value : grades[current.id]} note={notes[current.word] ?? ""} bookmarked={bookmarks.includes(current.word)} center={settings.center} actions={actions} onClose={() => setOpen(false)} />
       )}
       {resetting && (
         <Dialog label="Reset grades" className="confirm" onClose={() => setResetting(null)}>

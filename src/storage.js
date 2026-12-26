@@ -3,6 +3,7 @@ import { groups } from "./words";
 const DAY_KEY = "wordpeak:active-day"; // zero-based, as the first version of the app saved it
 const BOOKMARKS_KEY = "wordpeak:bookmarks";
 const SETTINGS_KEY = "wordpeak:settings";
+const SOLVED_KEY = "wordpeak:gre-solved";
 const MIGRATED_KEY = "wordpeak:day-grades";
 const gradesKey = (day) => `wordpeak:grades:${day}`;
 const noteKey = (word) => `wordpeak:note:${word.toLowerCase()}`;
@@ -59,6 +60,9 @@ export function saveNote(word, text) {
 
 export const loadBookmarks = () => readJson(BOOKMARKS_KEY, []);
 export const saveBookmarks = (words) => localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(words));
+
+export const loadSolved = () => readJson(SOLVED_KEY, []);
+export const saveSolved = (ids) => localStorage.setItem(SOLVED_KEY, JSON.stringify(ids));
 
 export const loadSettings = () => ({ closeOnMove: false, center: true, showPrevious: false, ...readJson(SETTINGS_KEY, {}) });
 export const saveSettings = (settings) => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));

@@ -1,11 +1,13 @@
+import SimilarWords from "./SimilarWords";
 import { Dialog, Icon } from "./ui";
 
-export function Meaning({ word }) {
+export function Meaning({ word, day, onPickSimilar }) {
   return (
     <>
       <p className="part-of-speech">{word.partOfSpeech}</p>
       <ul className="meanings">{word.meanings.map((meaning) => <li key={meaning}>{meaning}</li>)}</ul>
       {word.example && <p className="example">{word.example}</p>}
+      <SimilarWords word={word} day={day} onPick={onPickSimilar} />
       {word.synonyms.length > 0 && (
         <>
           <p className="synonyms-title">Synonyms</p>
@@ -16,7 +18,7 @@ export function Meaning({ word }) {
   );
 }
 
-export default function Definition({ word, grade, note, bookmarked, center, actions, onClose }) {
+export default function Definition({ word, day, onPickSimilar, grade, note, bookmarked, center, actions, onClose }) {
   return (
     <Dialog label={`Definition of ${word.word}`} modal={center} className="definition" onClose={onClose}>
       <header>
@@ -32,7 +34,7 @@ export default function Definition({ word, grade, note, bookmarked, center, acti
         <button type="button" onClick={actions.previous}><Icon name="arrowLeft" size={15} /> Previous</button>
         <button type="button" onClick={actions.next}>Next <Icon name="arrowRight" size={15} /></button>
       </div>
-      <div className="definition-text" key={word.id}><Meaning word={word} /></div>
+      <div className="definition-text" key={word.id}><Meaning word={word} day={day} onPickSimilar={onPickSimilar} /></div>
       <label className="note">
         <span>Your note <kbd>N</kbd></span>
         <textarea id="note" value={note} onChange={(event) => actions.saveNote(event.target.value)} placeholder="A mnemonic, a sentence, anything that helps it stick" />

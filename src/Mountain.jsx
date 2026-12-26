@@ -1,16 +1,19 @@
 import { memo } from "react";
 import { Icon } from "./ui";
-import { cellId } from "./words";
+import { SimilarTag } from "./SimilarWords";
+import { cellId, tagsOn } from "./words";
 
 const GRADE_TEXT = { g: "known", r: "to review" };
 
-const Cell = memo(function Cell({ word, grade, previous, focused, bookmarked, noted, onPick }) {
+const Cell = memo(function Cell({ word, day, grade, previous, focused, matches, bookmarked, noted, onPick }) {
+  const tags = tagsOn(word, day);
   const label = [
     word.word,
     GRADE_TEXT[grade] ?? "not graded",
     previous && `yesterday ${GRADE_TEXT[previous]}`,
     bookmarked && "bookmarked",
     noted && "has a note",
+    ...tags.map((set) => `same-meaning tag ${set.number}`),
   ].filter(Boolean).join(", ");
   return (
     <button
@@ -20,6 +23,7 @@ const Cell = memo(function Cell({ word, grade, previous, focused, bookmarked, no
       data-grade={grade}
       data-previous={previous}
       data-focused={focused || undefined}
+      data-matches={matches || undefined}
       tabIndex={focused ? 0 : -1}
       aria-label={label}
       title={focused ? "Click again for the definition" : undefined}
@@ -27,6 +31,7 @@ const Cell = memo(function Cell({ word, grade, previous, focused, bookmarked, no
     >
       <span>{word.word}{word.meanings.length > 1 && <small> ({word.meanings.length})</small>}</span>
       <span className="cell-marks">
+        {tags.map((set) => <SimilarTag key={set.number} set={set} />)}
         {noted && <Icon name="note" size={13} />}
         {bookmarked && <Icon name="bookmark" size={13} filled />}
         {focused && <Icon name="book" size={14} />}
@@ -36,7 +41,9 @@ const Cell = memo(function Cell({ word, grade, previous, focused, bookmarked, no
   );
 });
 
-export default function Mountain({ columns, grades, previousGrades, focusedId, bookmarks, notes, onPick }) {
+export default function Mountain({ day, columns, grades, previousGrades, focusedId, bookmarks, notes, onPick }) {
+  const focusedWord = columns.flatMap((column) => column.words).find((word) => word.id === focusedId);
+  const matching = new Set(focusedWord.similar.flatMap((set) => set.words.map((entry) => entry.word)));
   return (
     <div className="mountain">
       {columns.map((column) => (
@@ -47,9 +54,11 @@ export default function Mountain({ columns, grades, previousGrades, focusedId, b
             <Cell
               key={word.id}
               word={word}
+              day={day}
               grade={grades[word.id]}
               previous={previousGrades?.[word.id]}
               focused={word.id === focusedId}
+              matches={word.id !== focusedId && matching.has(word.word)}
               bookmarked={bookmarks.includes(word.word)}
               noted={Boolean(notes[word.word])}
               onPick={onPick}

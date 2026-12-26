@@ -12,6 +12,8 @@ const ICONS = {
   note: <><path d="M5 3h10l4 4v14H5V3Z" /><path d="M8 13h8M8 17h5" /></>,
   bookmark: <path d="M6 4h12v16l-6-4.500L6 20V4Z" />,
   book: <path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14" />,
+  list: <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />,
+  target: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4" /><path d="M12 12h.01" /></>,
   cards: <><rect x="3" y="7" width="13" height="13" rx="2" /><path d="M8 4h11a2 2 0 0 1 2 2v11" /></>,
 };
 
