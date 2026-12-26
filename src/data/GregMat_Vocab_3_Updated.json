@@ -412,7 +412,7 @@
       },
       {
         "word": "advocate",
-        "definition": "support; be in favor of someone who supports a cause, organization, or person",
+        "definition": "1. support; be in favor of 2. someone who supports a cause, organization, or person",
         "partOfSpeech": "verb, noun",
         "synonyms": [
           "champion",
@@ -478,7 +478,7 @@
       },
       {
         "word": "amenable",
-        "definition": "(of a person) receptive to change; open (of a thing) responsive to",
+        "definition": "1. (of a person) receptive to change; open 2. (of a thing) responsive to",
         "partOfSpeech": "adjective",
         "synonyms": [
           "agreeable",
@@ -1799,7 +1799,7 @@
       },
       {
         "word": "laudable",
-        "definition": "worthy of admiration or praise lax     not diligent or careful; casual",
+        "definition": "worthy of admiration or praise",
         "partOfSpeech": "adjective",
         "synonyms": [
           "commendable",
@@ -1807,6 +1807,19 @@
           "meritorious"
         ],
         "example": "Her laudable effort to feed the homeless won the respect of the whole town.",
+        "notes": "",
+        "status": "unreviewed"
+      },
+      {
+        "word": "lax",
+        "definition": "not diligent or careful; casual",
+        "partOfSpeech": "adjective",
+        "synonyms": [
+          "slack",
+          "negligent",
+          "lenient"
+        ],
+        "example": "Security at the museum was so lax that nobody checked our bags.",
         "notes": "",
         "status": "unreviewed"
       },
@@ -1929,7 +1942,7 @@
       },
       {
         "word": "utterly",
-        "definition": "weaken or sabotage, often subtly",
+        "definition": "to the fullest degree; without any reservation",
         "partOfSpeech": "adverb",
         "synonyms": [
           "completely",
@@ -2473,7 +2486,7 @@
       },
       {
         "word": "indefatigable",
-        "definition": "highly determined; resistent to tiring out",
+        "definition": "highly determined; resistant to tiring out",
         "partOfSpeech": "adjective",
         "synonyms": [
           "tireless",
@@ -2538,7 +2551,7 @@
       },
       {
         "word": "irreverent",
-        "definition": "lacking proper respect or seriousness loathe    dislike greatly, often with disgust",
+        "definition": "lacking proper respect or seriousness",
         "partOfSpeech": "adjective",
         "synonyms": [
           "disrespectful",
@@ -2546,6 +2559,19 @@
           "impertinent"
         ],
         "example": "The show's irreverent jokes about the royal family offended some viewers.",
+        "notes": "",
+        "status": "unreviewed"
+      },
+      {
+        "word": "loathe",
+        "definition": "dislike greatly, often with disgust",
+        "partOfSpeech": "verb",
+        "synonyms": [
+          "detest",
+          "abhor",
+          "despise"
+        ],
+        "example": "I loathe the smell of boiled cabbage and leave the house whenever my uncle cooks it.",
         "notes": "",
         "status": "unreviewed"
       },
@@ -2709,7 +2735,7 @@
       },
       {
         "word": "soporific",
-        "definition": "causing sleep or lethargy stern     hard, harsh, or severe in manner",
+        "definition": "causing sleep or lethargy",
         "partOfSpeech": "adjective",
         "synonyms": [
           "sleep-inducing",
@@ -2717,6 +2743,19 @@
           "hypnotic"
         ],
         "example": "The professor's soporific voice had half the class dozing by noon.",
+        "notes": "",
+        "status": "unreviewed"
+      },
+      {
+        "word": "stern",
+        "definition": "hard, harsh, or severe in manner",
+        "partOfSpeech": "adjective",
+        "synonyms": [
+          "strict",
+          "austere",
+          "forbidding"
+        ],
+        "example": "The stern librarian silenced the whole room with a single look.",
         "notes": "",
         "status": "unreviewed"
       },
@@ -2987,7 +3026,7 @@
       },
       {
         "word": "palpable",
-        "definition": "displace or eject from a position or place",
+        "definition": "1. able to be touched or felt 2. so strong or obvious that it seems physically present",
         "partOfSpeech": "adjective",
         "synonyms": [
           "tangible",
@@ -4147,7 +4186,7 @@
       },
       {
         "word": "perfunctory",
-        "definition": "done without enthusiasm or effort;",
+        "definition": "done without enthusiasm or effort",
         "partOfSpeech": "adjective",
         "synonyms": [
           "cursory",
@@ -8871,7 +8910,7 @@
       },
       {
         "word": "lull",
-        "definition": "1. weak from disease or weariness 2. a brief pause or delay in activity",
+        "definition": "1. calm someone or make them feel safe or sleepy 2. a brief pause or delay in activity",
         "partOfSpeech": "verb, noun",
         "synonyms": [
           "soothe",
@@ -9015,7 +9054,7 @@
       },
       {
         "word": "regress",
-        "definition": "prove to be wrong or false",
+        "definition": "return to an earlier, usually worse or less developed, state",
         "partOfSpeech": "verb",
         "synonyms": [
           "revert",
@@ -10760,7 +10799,7 @@
       },
       {
         "word": "disdain",
-        "definition": "the state of being despised; shame",
+        "definition": "the feeling that someone or something is unworthy of respect",
         "partOfSpeech": "noun",
         "synonyms": [
           "contempt",
