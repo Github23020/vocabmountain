@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="accent">#2f55c8</color>
+  <color name="canvas">#f3f6fb</color>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/canvas</item>
+    <item name="android:statusBarColor">@color/accent</item>
+    <item name="android:colorAccent">@color/accent</item>
+  </style>
+</resources>

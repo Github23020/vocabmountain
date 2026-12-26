@@ -118,11 +118,10 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
 .fine-print { margin-top: 6px; color: var(--muted); font-size: 12px; }
 .confirm { width: min(420px, calc(100vw - 24px)); }
 .install { color: var(--ink); font-size: 15px; }
-.install dl { margin: 14px 0; }
-.install dt { font-weight: 600; }
-.install dd { margin: 0 0 10px; }
-.install-ready { display: flex; align-items: center; gap: 6px; color: var(--known); font-weight: 500; }
-.install-ready svg { flex: none; }
+.install h3 { margin: 18px 0 6px; font-size: 15px; }
+.install a:not(.download) { color: var(--accent); font-weight: 500; }
+.download { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: 6px; padding: 7px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.download:hover:not(:disabled) { background: #2546ab; }
 .confirm h2 { margin-bottom: 6px; font-size: 20px; }
 
 .similar-table { width: 100%; border-collapse: collapse; }

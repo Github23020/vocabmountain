@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drawing from public/favicon.svg, sized for Android's icon safe area. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="18.060" android:translateY="22.280" android:scaleX="0.1406" android:scaleY="0.1406">
+    <path android:fillColor="#9db6f5" android:pathData="M232,366 L338,196 l92,170Z" />
+    <path android:fillColor="#ffffff" android:pathData="M82,366 L216,146 l134,220Z" />
+    <path android:fillColor="#c9d8fb" android:pathData="m216,146 l-46,76 l27,20 l19,-18 l21,18 l25,-19Z" />
+    <path android:strokeColor="#ffffff" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M216,150 V86" />
+    <path android:fillColor="#4fd08a" android:pathData="m220,84 l62,21 l-62,21Z" />
+  </group>
+</vector>

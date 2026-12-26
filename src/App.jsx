@@ -16,6 +16,7 @@ const DAY_OPTIONS = groups.map((_, index) => [index + 1, index + 1]);
 const TOP = { id: null, position: 0 };
 
 function speak(text) {
+  if (window.WordPeakApp) { window.WordPeakApp.speak(text); return; } // the Android app has its own voice
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const voice = new SpeechSynthesisUtterance(text);
