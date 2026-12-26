@@ -1,145 +1,358 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import vocabData from "./data/GregMat_Vocab_3_Updated.json";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import Definition from "./Definition";
+import { Decks, Session } from "./Flashcards";
+import Mountain from "./Mountain";
+import * as storage from "./storage";
+import { Dialog, Icon, Select, Toggle } from "./ui";
+import { buildColumns, cellId, FILTERS, groups, ORDERS } from "./words";
 import "./App.css";
 
-function Icon({ name, size = 20, stroke = 1.9 }) {
-  const paths = {
-    arrowLeft: <path d="m15 18-6-6 6-6" />,
-    arrowRight: <path d="m9 18 6-6-6-6" />,
-    close: <><path d="m6 6 12 12M18 6 6 18" /></>,
-    search: <><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></>,
-    sound: <><path d="M4 10v4h3l4 3V7l-4 3H4Z" /><path d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10" /></>,
-    check: <path d="m5 12 4 4L19 6" />,
-    rotate: <><path d="M20 11a8 8 0 1 0 1.2 5.8" /><path d="M20 4v7h-7" /></>,
-    spark: <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />,
-    mountain: <><path d="m2.5 19 5.9-10 3.2 4.8 2.1-3.4 7.7 8.6H2.5Z" /><path d="m8.4 9 1.8-3 3.5 4.1" /></>,
-    note: <><path d="M5 3h10l4 4v14H5V3Z" /><path d="M15 3v5h5M8 13h8M8 17h5" /></>,
-    grid: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
-    keyboard: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 9h.01M10 9h.01M13 9h.01M16 9h.01M7 13h.01M10 13h.01M13 13h4" /></>,
-  };
-  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+const LAST_DAY = groups.length;
+const DAY_OPTIONS = groups.map((_, index) => [index + 1, index + 1]);
+const TOP = { id: null, position: 0 };
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "en-US";
+  voice.rate = 0.82;
+  window.speechSynthesis.speak(voice);
 }
 
-const statusKey = (word) => `wordpeak:status:${word.toLowerCase()}`;
-const noteKey = (word) => `wordpeak:note:${word.toLowerCase()}`;
-const getSavedDay = () => {
-  const day = Number(localStorage.getItem("wordpeak:active-day"));
-  return Number.isFinite(day) && day >= 0 ? day : 0;
-};
-
 export default function App() {
-  const groups = useMemo(() => Object.entries(vocabData).map(([day, group]) => ({ day, ...group })), []);
-  const [activeDay, setActiveDay] = useState(getSavedDay);
-  const [focusedGroup, setFocusedGroup] = useState(getSavedDay);
+  const [day, setDay] = useState(storage.loadDay);
+  const [allGrades, setAllGrades] = useState(storage.loadGrades);
+  const [notes, setNotes] = useState(storage.loadNotes);
+  const [bookmarks, setBookmarks] = useState(storage.loadBookmarks);
+  const [settings, setSettings] = useState(storage.loadSettings);
+  const [order, setOrder] = useState("default");
+  // Kept in state so a shuffle or color sort holds still while words are being graded.
+  const [columns, setColumns] = useState(() => buildColumns(day, "default", {}));
+  const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
-  const [studyQueue, setStudyQueue] = useState([]);
-  const [queueName, setQueueName] = useState("");
-  const [queueIndex, setQueueIndex] = useState(0);
-  const [note, setNote] = useState("");
-  const [revision, setRevision] = useState(0);
-  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [focus, setFocus] = useState(TOP);
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState("mountain");
+  const [session, setSession] = useState(null);
+  const [resetting, setResetting] = useState(null);
   const searchRef = useRef(null);
 
-  const safeDay = Math.min(activeDay, groups.length - 1);
-  const safeFocus = Math.min(focusedGroup, groups.length - 1);
-  const focused = groups[safeFocus];
-  const unlockedGroups = groups.slice(0, safeDay + 1);
-  const unlockedEntries = unlockedGroups.flatMap((group, groupIndex) => group.words.map((word, wordIndex) => ({ word, groupIndex, wordIndex })));
-  const selected = studyQueue[queueIndex];
-  const wordStatus = (word) => localStorage.getItem(statusKey(word.word)) || "unreviewed";
-  const groupStats = (group) => {
-    const known = group.words.filter((word) => wordStatus(word) === "known").length;
-    const forgot = group.words.filter((word) => wordStatus(word) === "forgot").length;
-    return { known, forgot, complete: known + forgot, total: group.words.length };
-  };
-  const progress = (() => {
-    const known = unlockedEntries.filter((entry) => wordStatus(entry.word) === "known").length;
-    const forgot = unlockedEntries.filter((entry) => wordStatus(entry.word) === "forgot").length;
-    return { known, forgot, reviewed: known + forgot, total: unlockedEntries.length };
-  })();
-  const reviewEntries = unlockedEntries.filter((entry) => entry.groupIndex < safeDay);
-  const needsAttention = reviewEntries.filter((entry) => wordStatus(entry.word) === "forgot");
-  const filteredWords = (() => {
-    const query = search.trim().toLowerCase();
-    if (!query) return focused.words;
-    return focused.words.filter((word) => [word.word, word.definition, word.partOfSpeech, ...(word.synonyms || [])].filter(Boolean).join(" ").toLowerCase().includes(query));
-  })();
-  const newWords = focused.words.filter((word) => wordStatus(word) === "unreviewed").length;
-  const focusStats = groupStats(focused);
-  const progressPercent = progress.total ? Math.round((progress.known / progress.total) * 100) : 0;
+  const grades = allGrades[day];
+  const previousGrades = settings.showPrevious ? allGrades[day - 1] : undefined;
+  const dayWords = columns.flatMap((column) => column.words);
+  const known = dayWords.filter((word) => grades[word.id] === "g").length;
+  const forgotten = dayWords.filter((word) => grades[word.id] === "r");
+  const graded = known + forgotten.length;
+  const total = dayWords.length;
 
-  useEffect(() => localStorage.setItem("wordpeak:active-day", String(safeDay)), [safeDay]);
-  function startStudy(entries, label, startingWord) {
-    if (!entries.length) return;
-    const index = startingWord ? Math.max(0, entries.findIndex((entry) => entry.word.word === startingWord.word)) : 0;
-    setQueueName(label); setStudyQueue(entries); setQueueIndex(index);
-    setNote(localStorage.getItem(noteKey(entries[index].word.word)) || "");
+  const query = search.trim().toLowerCase();
+  function isVisible(word) {
+    // The word being read stays put even if grading it takes it out of the filter.
+    if (open && word.id === focus.id) return true;
+    if (filter === "red" && grades[word.id] !== "r") return false;
+    if (filter === "green" && grades[word.id] !== "g") return false;
+    if (filter === "notes" && !notes[word.word]) return false;
+    if (filter === "bookmarks" && !bookmarks.includes(word.word)) return false;
+    return !query || [word.word, word.definition, ...word.synonyms].some((text) => text.toLowerCase().includes(query));
   }
-  function startGroup(index = safeFocus, word) {
-    const group = groups[index];
-    startStudy(group.words.map((item, wordIndex) => ({ word: item, groupIndex: index, wordIndex })), `Group ${group.Group}`, word);
-  }
-  const startReview = () => startStudy(reviewEntries, "Cumulative review");
-  const closeStudy = useCallback(() => { setStudyQueue([]); setQueueIndex(0); }, []);
-  const moveInQueue = useCallback((direction) => {
-    const nextIndex = Math.min(Math.max(queueIndex + direction, 0), studyQueue.length - 1);
-    if (studyQueue[nextIndex]) setNote(localStorage.getItem(noteKey(studyQueue[nextIndex].word.word)) || "");
-    setQueueIndex(nextIndex);
-  }, [queueIndex, studyQueue]);
-  const updateStatus = useCallback((status) => { if (selected) { localStorage.setItem(statusKey(selected.word.word), status); setRevision((value) => value + 1); } }, [selected]);
-  function resetWord() { if (selected) { localStorage.removeItem(statusKey(selected.word.word)); localStorage.removeItem(noteKey(selected.word.word)); setNote(""); setRevision((value) => value + 1); } }
-  function saveNote(value) { setNote(value); if (selected) localStorage.setItem(noteKey(selected.word.word), value); }
-  const speakWord = useCallback(() => { if (!selected || !("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const voice = new SpeechSynthesisUtterance(selected.word.word); voice.lang = "en-US"; voice.rate = .82; window.speechSynthesis.speak(voice); }, [selected]);
-  function chooseDay(value) { const index = Number(value); setActiveDay(index); setFocusedGroup(index); setSearch(""); }
+  const visibleColumns = columns
+    .map((column) => ({ ...column, words: column.words.filter(isVisible) }))
+    .filter((column) => column.words.length);
+  const visibleWords = visibleColumns.flatMap((column) => column.words);
+  const foundAt = visibleWords.findIndex((word) => word.id === focus.id);
+  const focusAt = foundAt >= 0 ? foundAt : Math.max(0, Math.min(focus.position, visibleWords.length - 1));
+
+  const current = tab === "mountain" ? visibleWords[focusAt] : session?.words[session.at];
+
   useEffect(() => {
-    const onKeyDown = (event) => {
-      const tag = event.target.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (event.key === "/") { event.preventDefault(); searchRef.current?.focus(); return; }
-      if (!selected) { if (event.key === "?") setShowShortcuts((visible) => !visible); return; }
-      if (event.key === "Escape") closeStudy();
-      if (event.key === "ArrowLeft") moveInQueue(-1);
-      if (event.key === "ArrowRight") moveInQueue(1);
-      if (event.key.toLowerCase() === "k") updateStatus("known");
-      if (event.key.toLowerCase() === "r") updateStatus("forgot");
-      if (event.key.toLowerCase() === "p") speakWord();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected, queueIndex, studyQueue, revision, closeStudy, moveInQueue, updateStatus, speakWord]);
-  const selectedStatus = selected ? wordStatus(selected.word) : "unreviewed";
+    if (focus.moved) document.getElementById(cellId(focus.id))?.focus();
+  }, [focus]);
 
-  return <div className="app-shell">
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="WordPeak home"><span className="brand-mark"><Icon name="mountain" size={22} stroke={2.25} /></span><span>word<span>peak</span></span></a>
-      <div className="header-actions"><span className="save-status"><span className="save-dot" /> Progress saved on this device</span><button className="icon-button" onClick={() => setShowShortcuts(true)} aria-label="Show keyboard shortcuts"><Icon name="keyboard" size={19} /></button></div>
-    </header>
-    <main id="top" className="dashboard">
-      <section className="hero" aria-labelledby="page-title">
-        <div className="eyebrow"><Icon name="spark" size={15} /> GRE vocabulary system</div>
-        <div className="hero-copy"><div><h1 id="page-title">Build a vocabulary that sticks.</h1><p>Learn one focused group at a time, then keep every previous group in active rotation.</p></div><button className="primary-button" onClick={() => startGroup(safeDay)}>Study today&apos;s group <Icon name="arrowRight" size={18} /></button></div>
-        <div className="hero-metrics"><div><strong>{safeDay + 1}</strong><span>of {groups.length} groups unlocked</span></div><div><strong>{progress.known}</strong><span>words confidently known</span></div><div><strong>{progressPercent}%</strong><span>mastery of your climb</span></div></div>
-      </section>
-      <section className="workspace" aria-label="Vocabulary study workspace">
-        <div className="mountain-panel panel">
-          <div className="panel-heading"><div><span className="section-label">Your mountain</span><h2>Choose your study day</h2></div><div className="select-wrap"><select value={safeDay} onChange={(event) => chooseDay(event.target.value)} aria-label="Choose active study day">{groups.map((group, index) => <option key={group.day} value={index}>{group.day}</option>)}</select></div></div>
-          <div className="mountain-progress" aria-label={`${progressPercent}% of unlocked words marked known`}><span style={{ width: `${progressPercent}%` }} /></div><p className="progress-copy"><strong>{progress.known}</strong> of {progress.total} unlocked words are marked known</p>
-          <div className="peak-grid" role="list" aria-label="Vocabulary groups">{groups.map((group, index) => { const stats = groupStats(group); const isUnlocked = index <= safeDay; const isActive = index === safeDay; const isFocused = index === safeFocus; return <button key={group.day} className={`peak ${isUnlocked ? "unlocked" : "locked"} ${isActive ? "today" : ""} ${isFocused ? "selected-peak" : ""}`} onClick={() => isUnlocked && (setFocusedGroup(index), setSearch(""))} disabled={!isUnlocked} aria-label={`${group.day}, ${isUnlocked ? `${stats.known} of ${stats.total} known` : "locked"}`}><span className="peak-top">{isUnlocked && stats.known === stats.total ? <Icon name="check" size={15} stroke={2.5} /> : group.Group}</span><span>G{group.Group}</span></button>; })}</div>
-          <div className="legend"><span><i className="legend-dot mastered" /> Mastered</span><span><i className="legend-dot current" /> Current</span><span><i className="legend-dot future" /> Future</span></div>
+  function focusWord(word) {
+    setFocus({ id: word.id, position: visibleWords.indexOf(word), moved: true });
+    if (settings.closeOnMove) setOpen(false);
+  }
+  function step(direction) {
+    if (tab === "cards") {
+      const at = Math.max(0, session.at + direction);
+      setSession({ ...session, at, flipped: false });
+      if (settings.closeOnMove || at >= session.words.length) setOpen(false);
+      return;
+    }
+    const next = visibleWords[focusAt + direction];
+    if (next) focusWord(next);
+  }
+  function sideStep(direction) {
+    if (tab === "cards") return step(direction);
+    const from = visibleColumns.findIndex((column) => column.words.includes(current));
+    const words = visibleColumns[from + direction]?.words;
+    if (words) focusWord(words[Math.min(visibleColumns[from].words.indexOf(current), words.length - 1)]);
+  }
+
+  function changeDay(value) {
+    const next = Math.max(1, Math.min(LAST_DAY, Number(value)));
+    storage.saveDay(next);
+    setDay(next);
+    setColumns(buildColumns(next, order, allGrades[next]));
+    setFocus(TOP);
+    setOpen(false);
+    setSession(null);
+  }
+  function changeOrder(value) {
+    setOrder(value);
+    setColumns(buildColumns(day, value, grades));
+    setFocus(TOP);
+    setSession(null);
+  }
+  function changeSetting(name, value) {
+    const next = { ...settings, [name]: value };
+    storage.saveSettings(next);
+    setSettings(next);
+  }
+  function changeTab(value) {
+    setTab(value);
+    setOpen(false);
+  }
+
+  // Remember where the word sits, so focus lands on its neighbor if a filter drops it.
+  const holdPlace = () => { if (tab === "mountain") setFocus({ id: current.id, position: focusAt }); };
+
+  function grade(value) {
+    const next = { ...grades };
+    if (value) next[current.id] = value;
+    else delete next[current.id];
+    storage.saveGrades(day, next);
+    setAllGrades({ ...allGrades, [day]: next });
+    holdPlace();
+    if (tab === "cards" && value) step(1);
+  }
+  function toggleBookmark() {
+    const next = bookmarks.includes(current.word) ? bookmarks.filter((word) => word !== current.word) : [...bookmarks, current.word];
+    storage.saveBookmarks(next);
+    setBookmarks(next);
+    holdPlace();
+  }
+  function saveNote(text) {
+    storage.saveNote(current.word, text);
+    setNotes({ ...notes, [current.word]: text });
+  }
+  function openDefinition() {
+    holdPlace();
+    setOpen(true);
+  }
+  function writeNote() {
+    flushSync(openDefinition);
+    document.getElementById("note")?.focus();
+  }
+  function toggleDefinition() {
+    if (open) setOpen(false);
+    else if (tab === "cards") flipCard();
+    else openDefinition();
+  }
+  const flipCard = () => setSession({ ...session, flipped: !session.flipped });
+
+  function startSession(title, words) {
+    const ungraded = words.filter((word) => !grades[word.id]);
+    setSession({ title, words: ungraded.length ? ungraded : words, at: 0, flipped: false });
+  }
+  function reset() {
+    const days = resetting === "day" ? [day] : Object.keys(allGrades);
+    days.forEach(storage.clearGrades);
+    setAllGrades({ ...allGrades, ...Object.fromEntries(days.map((number) => [number, {}])) });
+    setSession(null);
+    setResetting(null);
+  }
+
+  const pickWord = useCallback((id, alreadyFocused) => {
+    setFocus({ id, position: 0 });
+    if (alreadyFocused) setOpen(true);
+    else if (settings.closeOnMove) setOpen(false);
+  }, [settings.closeOnMove]);
+
+  const actions = {
+    grade,
+    saveNote,
+    speak: () => speak(current.word),
+    bookmark: toggleBookmark,
+    previous: () => step(-1),
+    next: () => step(1),
+  };
+
+  const onKeyDown = useEffectEvent((event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || resetting) return;
+    const { target } = event;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (target.matches?.("textarea, select, input[type=search]")) {
+      if (key === "Escape" && target.id === "note") setOpen(false);
+      return;
+    }
+    if (target.type === "range" && key.startsWith("Arrow")) return;
+    if (key === "/" && tab === "mountain" && !open) {
+      event.preventDefault();
+      searchRef.current?.focus();
+      return;
+    }
+    if (!current) return;
+    const shortcuts = {
+      ArrowUp: () => step(-1),
+      ArrowDown: () => step(1),
+      ArrowLeft: () => sideStep(-1),
+      ArrowRight: () => sideStep(1),
+      d: toggleDefinition,
+      g: () => grade("g"),
+      r: () => grade("r"),
+      w: () => grade(null),
+      s: actions.speak,
+      b: toggleBookmark,
+      n: writeNote,
+    };
+    if (open) shortcuts.Escape = () => setOpen(false);
+    if (tab === "cards" && target === document.body) shortcuts[" "] = flipCard;
+    if (!shortcuts[key]) return;
+    event.preventDefault();
+    shortcuts[key]();
+  });
+  useEffect(() => {
+    const listener = (event) => onKeyDown(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
+  const keys = [
+    ["D", "Definition", toggleDefinition],
+    ["G", "I knew this", () => grade("g")],
+    ["R", "I forgot this", () => grade("r")],
+    ["W", "Reset", () => grade(null)],
+    ["S", "Speak", actions.speak],
+    ["B", "Bookmark", toggleBookmark],
+    ["N", "Note", writeNote],
+  ];
+  const everGraded = Object.values(allGrades).some((entry) => Object.keys(entry).length);
+  const canRearrange = order === "shuffleAll" || order === "shuffleGroups" || order === "color";
+
+  return (
+    <div className="app">
+      <header className="site-header">
+        <span className="brand"><Icon name="mountain" size={22} /> WordPeak</span>
+        <span>Progress is saved in this browser</span>
+      </header>
+
+      <main>
+        <h1>Vocab Mountain</h1>
+        <p className="intro">Each day adds one new group and brings back every group before it. Grade each word green or red until the whole day is done.</p>
+
+        <div className="card">
+          <div className="options">
+            <Select label="Filter words" value={filter} options={Object.entries(FILTERS)} onChange={(value) => { setFilter(value); setFocus(TOP); }} />
+            <Select label="Word order" value={order} options={Object.entries(ORDERS)} onChange={changeOrder} />
+            {canRearrange && <button type="button" onClick={() => changeOrder(order)}><Icon name="shuffle" size={15} /> {order === "color" ? "Sort again" : "Shuffle again"}</button>}
+            <Toggle label="Close definition when moving" checked={settings.closeOnMove} onChange={(value) => changeSetting("closeOnMove", value)} />
+            <Toggle label="Center definition" checked={settings.center} onChange={(value) => changeSetting("center", value)} />
+            <Toggle label="Show previous day's color" checked={settings.showPrevious} onChange={(value) => changeSetting("showPrevious", value)} />
+            <span className="resets">
+              <button type="button" disabled={!graded} onClick={() => setResetting("day")}>Reset day {day}</button>
+              <button type="button" disabled={!everGraded} onClick={() => setResetting("all")}>Reset everything</button>
+            </span>
+          </div>
+
+          <div className="day-picker">
+            <button type="button" onClick={() => changeDay(day - 1)} disabled={day === 1} aria-label="Previous day"><Icon name="arrowLeft" /></button>
+            <span>Day</span>
+            <Select label="Day" value={day} options={DAY_OPTIONS} onChange={changeDay} />
+            <span>of {LAST_DAY}</span>
+            <button type="button" onClick={() => changeDay(day + 1)} disabled={day === LAST_DAY} aria-label="Next day"><Icon name="arrowRight" /></button>
+          </div>
+          <input className="day-slider" type="range" min="1" max={LAST_DAY} value={day} onChange={(event) => changeDay(event.target.value)} aria-label="Day" />
+
+          <div className="sticky">
+            <div className="keys">
+              <span className="arrows" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
+              {keys.map(([key, label, action]) => (
+                <button key={key} type="button" data-key={key} disabled={!current} onClick={action}><kbd>{key}</kbd> {label}</button>
+              ))}
+            </div>
+            <div className="progress">
+              <span className="known">{known} known</span>
+              <span className="forgot">{forgotten.length} to review</span>
+              <span>{total - graded} left</span>
+              <div className="bar" aria-hidden="true">
+                <i className="known" style={{ width: `${(known / total) * 100}%` }} />
+                <i className="forgot" style={{ width: `${(forgotten.length / total) * 100}%` }} />
+              </div>
+              <span>{graded}/{total} graded</span>
+            </div>
+          </div>
+
+          {graded === total && (
+            <div className="day-done">
+              <strong>Day {day} is fully graded.</strong>
+              {forgotten.length > 0 && <button type="button" onClick={() => { changeTab("cards"); setSession({ title: "To review", words: forgotten, at: 0, flipped: false }); }}>Go over the {forgotten.length} red</button>}
+              {day < LAST_DAY && <button type="button" className="primary" onClick={() => changeDay(day + 1)}>Climb to day {day + 1}</button>}
+            </div>
+          )}
+
+          <div className="tabs">
+            <button type="button" aria-pressed={tab === "mountain"} onClick={() => changeTab("mountain")}><Icon name="mountain" size={16} /> Mountain</button>
+            <button type="button" aria-pressed={tab === "cards"} onClick={() => changeTab("cards")}><Icon name="cards" size={16} /> Flashcards</button>
+            {tab === "mountain" && (
+              <label className="search">
+                <Icon name="search" size={15} />
+                <input
+                  ref={searchRef}
+                  type="search"
+                  value={search}
+                  onChange={(event) => { setSearch(event.target.value); setFocus(TOP); }}
+                  onKeyDown={(event) => { if (event.key === "Enter") event.target.blur(); }}
+                  placeholder="Find a word"
+                  aria-label="Find a word"
+                />
+                <kbd>/</kbd>
+              </label>
+            )}
+          </div>
+
+          {tab === "mountain" && visibleWords.length > 0 && (
+            <Mountain columns={visibleColumns} grades={grades} previousGrades={previousGrades} focusedId={current.id} bookmarks={bookmarks} notes={notes} onPick={pickWord} />
+          )}
+          {tab === "mountain" && !visibleWords.length && (
+            <div className="empty">
+              <p>No words match on day {day}.</p>
+              <button type="button" onClick={() => { setFilter("all"); setSearch(""); }}>Show all words</button>
+            </div>
+          )}
+          {tab === "cards" && !session && (
+            <Decks day={day} columns={columns} toReview={forgotten} bookmarked={dayWords.filter((word) => bookmarks.includes(word.word))} grades={grades} onStart={startSession} />
+          )}
+          {tab === "cards" && session && (
+            <Session
+              session={session}
+              word={current}
+              grade={current && grades[current.id]}
+              actions={actions}
+              forgotten={session.words.filter((word) => grades[word.id] === "r")}
+              onFlip={flipCard}
+              onExit={() => { setSession(null); setOpen(false); }}
+              onRepeat={(words) => setSession({ ...session, words, at: 0, flipped: false })}
+            />
+          )}
         </div>
-        <aside className="today-panel panel">
-          <div className="panel-heading compact-heading"><div><span className="section-label">Today&apos;s climb</span><h2>{groups[safeDay].day}</h2></div><span className="day-badge">Group {groups[safeDay].Group}</span></div>
-          <div className="task-list"><button className="task-card task-new" onClick={() => startGroup(safeDay)}><span className="task-icon"><Icon name="spark" size={18} /></span><span className="task-content"><strong>Learn new words</strong><small>{newWords || groups[safeDay].words.length} words ready</small></span><Icon name="arrowRight" size={18} /></button><button className="task-card task-review" onClick={startReview} disabled={!reviewEntries.length}><span className="task-icon"><Icon name="rotate" size={18} /></span><span className="task-content"><strong>Revisit earlier groups</strong><small>{reviewEntries.length ? `${reviewEntries.length} words in rotation` : "Available tomorrow"}</small></span><Icon name="arrowRight" size={18} /></button></div>
-          {needsAttention.length > 0 && <div className="attention"><Icon name="rotate" size={16} /><span><strong>{needsAttention.length} words</strong> were marked for another pass.</span></div>}<p className="routine-note">A mountain works through repetition: each new group joins every group below it.</p>
-        </aside>
-      </section>
-      <section className="word-section">
-        <div className="word-section-top"><div><span className="section-label">Browse group</span><h2>{focused.day} <span>· {focused.words.length} words</span></h2></div><div className="word-section-actions"><label className="search-box"><Icon name="search" size={18} /><input ref={searchRef} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search this group" aria-label="Search vocabulary group" /><kbd>/</kbd></label><button className="secondary-button" onClick={() => startGroup(safeFocus)}><Icon name="grid" size={17} /> Study group</button></div></div>
-        <div className="group-status"><span className="status-chip known"><i /> {focusStats.known} known</span><span className="status-chip forgot"><i /> {focusStats.forgot} revisit</span><span className="status-chip neutral">{focusStats.total - focusStats.complete} untouched</span></div>
-        {filteredWords.length ? <div className="word-grid">{filteredWords.map((word) => { const status = wordStatus(word); return <button className={`word-card ${status}`} key={word.word} onClick={() => startGroup(safeFocus, word)}><span className="word-card-top"><strong>{word.word}</strong><span className={`status-symbol ${status}`}>{status === "known" ? <Icon name="check" size={15} stroke={2.5} /> : status === "forgot" ? <Icon name="rotate" size={15} /> : ""}</span></span><span>{word.definition}</span></button>; })}</div> : <div className="empty-state"><Icon name="search" size={24} /><p>No matches in this group.</p><button onClick={() => setSearch("")}>Clear search</button></div>}
-      </section>
-    </main>
-    {selected && <div className="study-overlay" role="dialog" aria-modal="true" aria-label={`Study ${selected.word.word}`} onMouseDown={(event) => event.target === event.currentTarget && closeStudy()}><article className="study-card"><header className="study-header"><div className="study-route"><span>{queueName}</span><b>{queueIndex + 1} / {studyQueue.length}</b></div><button className="icon-button close-study" onClick={closeStudy} aria-label="Close study card"><Icon name="close" size={20} /></button></header><div className="study-progress"><span style={{ width: `${((queueIndex + 1) / studyQueue.length) * 100}%` }} /></div><div className="study-content"><div className="word-title-row"><div><span className="word-location">{groups[selected.groupIndex].day} · Word {selected.wordIndex + 1}</span><h2>{selected.word.word}</h2></div><button className="sound-button" onClick={speakWord} aria-label={`Pronounce ${selected.word.word}`}><Icon name="sound" size={21} /><span>Listen</span></button></div><div className="definition-block"><span>{selected.word.partOfSpeech || "word"}</span><p>{selected.word.definition}</p></div>{selected.word.example && <blockquote>{selected.word.example}</blockquote>}{selected.word.synonyms?.length > 0 && <div className="synonyms"><span>Related words</span><div>{selected.word.synonyms.map((synonym) => <em key={synonym}>{synonym}</em>)}</div></div>}<div className="note-field"><label htmlFor="note"><Icon name="note" size={17} /> Personal note</label><textarea id="note" value={note} onChange={(event) => saveNote(event.target.value)} placeholder="Add a memory hook, synonym, or example..." /></div><p className="local-note">Notes and progress stay in this browser on this device.</p></div><footer className="study-footer"><button className="nav-button" onClick={() => moveInQueue(-1)} disabled={queueIndex === 0}><Icon name="arrowLeft" size={19} /> Previous</button><div className="recall-buttons"><button className={`recall-button again ${selectedStatus === "forgot" ? "selected" : ""}`} onClick={() => updateStatus("forgot")}><span>R</span> Review again</button><button className={`recall-button knew ${selectedStatus === "known" ? "selected" : ""}`} onClick={() => updateStatus("known")}><span>K</span> I knew it <Icon name="check" size={17} stroke={2.4} /></button></div><button className="nav-button" onClick={() => moveInQueue(1)} disabled={queueIndex === studyQueue.length - 1}>Next <Icon name="arrowRight" size={19} /></button></footer><button className="reset-link" onClick={resetWord}>Reset this word</button></article></div>}
-    {showShortcuts && <div className="shortcut-popover" role="dialog" aria-label="Keyboard shortcuts"><button className="popover-close" onClick={() => setShowShortcuts(false)} aria-label="Close"><Icon name="close" size={17} /></button><h2>Keyboard shortcuts</h2><p><kbd>/</kbd> Search the open group</p><p><kbd>←</kbd><kbd>→</kbd> Previous / next word</p><p><kbd>K</kbd> Mark known</p><p><kbd>R</kbd> Mark for review</p><p><kbd>P</kbd> Pronounce word</p><p><kbd>Esc</kbd> Close card</p></div>}
-  </div>;
+      </main>
+
+      {open && current && (
+        <Definition word={current} grade={grades[current.id]} note={notes[current.word] ?? ""} bookmarked={bookmarks.includes(current.word)} center={settings.center} actions={actions} onClose={() => setOpen(false)} />
+      )}
+      {resetting && (
+        <Dialog label="Reset grades" className="confirm" onClose={() => setResetting(null)}>
+          <h2>{resetting === "day" ? `Reset day ${day}?` : "Reset every day?"}</h2>
+          <p>{resetting === "day" ? `This clears all ${graded} grades for day ${day}.` : "This clears the green and red grades on all days."} Notes and bookmarks stay. It can&apos;t be undone.</p>
+          <div className="session-actions">
+            <button type="button" onClick={() => setResetting(null)}>Cancel</button>
+            <button type="button" className="danger" onClick={reset}>Clear grades</button>
+          </div>
+        </Dialog>
+      )}
+    </div>
+  );
 }
