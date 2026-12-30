@@ -67,7 +67,8 @@ h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
 .day-done { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
 .day-done strong { margin-right: auto; }
 
-.tabs { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.tabs { display: flex; scroll-margin-top: 90px; flex-wrap: wrap; align-items: end; gap: 6px; margin: 18px 0 20px; border-bottom: 1px solid var(--line); }
 .tabs > button { margin-bottom: -1px; border-color: transparent; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; color: var(--muted); font-weight: 600; }
 .tabs > button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .search { display: flex; align-items: center; gap: 7px; width: 230px; margin: 0 0 8px auto; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }

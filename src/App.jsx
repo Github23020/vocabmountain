@@ -15,6 +15,17 @@ const LAST_DAY = groups.length;
 const DAY_OPTIONS = groups.map((_, index) => [index + 1, index + 1]);
 const TOP = { id: null, position: 0 };
 
+// Another page can open this one at a place: #day=3&tab=cards&groups=2-3. Adding "inside" leaves out the header.
+const place = new URLSearchParams(location.hash.slice(1));
+const inside = place.has("inside");
+const placeDay = Math.min(Number(place.get("day")), LAST_DAY);
+
+function placeSession() {
+  const [first, last] = (place.get("groups") ?? "").split("-").map(Number);
+  const words = groups.filter(({ number }) => number >= first && number <= last).flatMap((group) => group.words);
+  return words.length ? { title: first === last ? `Group ${first}` : `Groups ${first}–${last}`, words, at: 0, flipped: false } : null;
+}
+
 function speak(text) {
   if (window.WordPeakApp) { window.WordPeakApp.speak(text); return; } // the Android app has its own voice
   if (!("speechSynthesis" in window)) return;
@@ -28,7 +39,7 @@ function speak(text) {
 }
 
 export default function App() {
-  const [day, setDay] = useState(storage.loadDay);
+  const [day, setDay] = useState(() => (placeDay >= 1 ? placeDay : storage.loadDay()));
   const [allGrades, setAllGrades] = useState(storage.loadGrades);
   const [notes, setNotes] = useState(storage.loadNotes);
   const [bookmarks, setBookmarks] = useState(storage.loadBookmarks);
@@ -40,8 +51,8 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [focus, setFocus] = useState(TOP);
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState("mountain");
-  const [session, setSession] = useState(null);
+  const [tab, setTab] = useState(["cards", "similar", "practice"].find((name) => name === place.get("tab")) ?? "mountain");
+  const [session, setSession] = useState(placeSession);
   const [picked, setPicked] = useState(null); // the word chosen in the similar words table
   const [resetting, setResetting] = useState(null);
   const searchRef = useRef(null);
@@ -84,6 +95,9 @@ export default function App() {
   useEffect(() => {
     if (focus.moved) document.getElementById(cellId(focus.id))?.focus();
   }, [focus]);
+  useEffect(() => {
+    if (inside && place.has("tab")) document.querySelector(".tabs").scrollIntoView();
+  }, []);
   useEffect(() => {
     if (picked?.moved) document.getElementById(entryId(picked))?.focus();
   }, [picked]);
@@ -288,14 +302,16 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="site-header">
-        <span className="brand"><Icon name="mountain" size={22} /> WordPeak</span>
-        <Install />
-      </header>
+      {!inside && (
+        <header className="site-header">
+          <span className="brand"><Icon name="mountain" size={22} /> WordPeak</span>
+          <Install />
+        </header>
+      )}
 
       <main>
-        <h1>Vocab Mountain</h1>
-        <p className="intro">Each day adds one new group and brings back every group before it. Grade each word green or red until the whole day is done.</p>
+        <h1 className={inside ? "unseen" : undefined}>Vocab Mountain</h1>
+        <p className={inside ? "unseen" : "intro"}>Each day adds one new group and brings back every group before it. Grade each word green or red until the whole day is done.</p>
 
         <div className="card">
           <div className="options">
