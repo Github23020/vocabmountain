@@ -89,7 +89,7 @@ function TypingRun({ run, keyboard, onKeyboard, onDone, onAgain, onExit }) {
     view.current.scrollTop = Math.max(0, word.offsetTop - word.offsetHeight * 1.6);
   }, [at]);
 
-  const toEnd = ({ target }) => target.setSelectionRange(target.value.length, target.value.length);
+  const toEnd = ({ target }) => { if (target.selectionStart !== target.value.length) target.setSelectionRange(target.value.length, target.value.length); };
   return (
     <div className="typing">
       <div className="session-top">

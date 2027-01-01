@@ -323,7 +323,7 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
   .cell { min-height: 40px; padding: 3px 7px; overflow-wrap: anywhere; }
   .blanks[data-count="3"], .blanks[data-count="2"] { grid-template-columns: 1fr; }
   .definition header { flex-wrap: wrap; }
-  .keyboard { display: none; }
+  .type-foot, .keyboard { display: none; }
   .type-text { font-size: 20px; }
   .type-box { padding: 12px 14px; }
   .definition h2 { flex: 1 0 100%; }

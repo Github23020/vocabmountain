@@ -68,9 +68,9 @@ public class MainActivity extends Activity {
   /** Lets the page speak, which Android's built-in browser view cannot do by itself. */
   private class Bridge {
     @JavascriptInterface
-    public void speak(String text) {
+    public void speak(String text, float rate) {
       voice.setLanguage(Locale.US);
-      voice.setSpeechRate(0.82f);
+      voice.setSpeechRate(rate);
       voice.speak(text, TextToSpeech.QUEUE_FLUSH, null, null);
     }
   }

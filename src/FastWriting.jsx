@@ -23,7 +23,7 @@ const newTopic = (level) => {
 function Sprint({ topic, onDone, onKeep, onOther, onExit }) {
   const level = levels[topic.level];
   const [text, setText] = useState("");
-  const [times, setTimes] = useState({ began: 0, last: 0, now: 0 });
+  const [times, setTimes] = useState({ began: 0, last: 0, now: 0, when: 0 });
   const [note, setNote] = useState(null);
   const box = useRef(null);
   const words = wordsIn(text);
@@ -31,11 +31,11 @@ function Sprint({ topic, onDone, onKeep, onOther, onExit }) {
   const left = level.minutes * 60 - spent;
   const idle = times.began && times.now - times.last > Math.max(6, level.minutes * 2) * 1000;
 
-  const made = () => ({ level: topic.level, prompt: topic.prompt, text, words, seconds: Math.max(1, Math.round(spent)), when: Date.now() });
+  const made = () => ({ level: topic.level, prompt: topic.prompt, text, words, seconds: Math.max(1, Math.round(spent)), when: times.when });
   function write(event) {
     const now = performance.now();
     setText(event.target.value);
-    setTimes({ began: times.began || now, last: now, now });
+    setTimes({ began: times.began || now, last: now, now, when: times.when || Date.now() });
     setNote(null);
   }
   function finish() {
@@ -47,15 +47,15 @@ function Sprint({ topic, onDone, onKeep, onOther, onExit }) {
     if (now - times.began >= level.minutes * 60000 && words) onDone({ ...made(), seconds: level.minutes * 60 });
     else setTimes({ ...times, now });
   });
-  // Closing the page or going back early still keeps what was written.
+  // Phones may close a page without a word once it is out of sight, so what was written is kept at that moment.
   const keep = useEffectEvent(() => { if (words) onKeep(made()); });
   const running = times.began > 0;
   useEffect(() => {
     if (!running) return undefined;
     const timer = setInterval(() => tick(), 250);
-    const leave = () => keep();
-    window.addEventListener("pagehide", leave);
-    return () => { clearInterval(timer); window.removeEventListener("pagehide", leave); };
+    const leave = () => { if (document.visibilityState === "hidden") keep(); };
+    document.addEventListener("visibilitychange", leave);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", leave); };
   }, [running]);
   useEffect(() => box.current.focus(), []);
 
@@ -134,7 +134,8 @@ export default function FastWriting({ menu }) {
   const [topic, setTopic] = useState(null);
   const [shown, setShown] = useState(null);
 
-  const keep = (entry) => setTexts([...texts, entry].slice(-KEEP));
+  // The same text can come in twice: once when the page was hidden and again when it is finished.
+  const keep = (entry) => setTexts([...texts.filter(({ when }) => when !== entry.when), entry].slice(-KEEP));
   function start(level) {
     setShown(null);
     setTopic({ ...newTopic(level), number: (topic?.number ?? 0) + 1 });

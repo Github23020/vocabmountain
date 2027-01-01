@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import ResultHeading from "./ResultHeading";
-import { canSlowDown, hasVoice, speak, stopSpeaking } from "./speech";
+import { hasVoice, speak, stopSpeaking } from "./speech";
 import { addTricky, allSets, aroundWord, compareSpelling, GRE_LEVEL, greGroups, greWordCount, levelCheck, markedParts, PASS, spellingLevels, trickyEntries } from "./spellingSets";
 import { pick } from "./typingLessons";
 import { Icon } from "./ui";
@@ -81,7 +81,7 @@ function Round({ title, words, check, onAnswer, onDone, onExit }) {
       <form className="spell-card" onSubmit={submit} autoComplete="off">
         <div className="card-buttons">
           <button type="button" onClick={then(() => speak(entry.word))}><Icon name="sound" size={16} /> Hear the word</button>
-          {canSlowDown && <button type="button" onClick={then(() => speak(entry.word, 0.45))}>Slowly</button>}
+          <button type="button" onClick={then(() => speak(entry.word, 0.45))}>Slowly</button>
           {entry.text && <button type="button" onClick={then(() => speak(entry.text))}>Hear the sentence</button>}
           <button type="button" onClick={then(() => setState({ ...state, note: `It starts with ${entry.word[0]} and has ${entry.word.length} letters.` }))}>Hint</button>
         </div>

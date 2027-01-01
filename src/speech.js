@@ -3,12 +3,11 @@ const app = window.WordPeakApp;
 const browserVoice = "speechSynthesis" in window;
 if (browserVoice) window.speechSynthesis.getVoices(); // browsers load the list after the first request
 
-export const canSlowDown = !app && browserVoice;
 export const hasVoice = () => Boolean(app) || (browserVoice && window.speechSynthesis.getVoices().some((entry) => entry.lang.startsWith("en")));
 export const stopSpeaking = () => { if (browserVoice) window.speechSynthesis.cancel(); };
 
 export function speak(text, rate = 0.82) {
-  if (app) { app.speak(text); return; }
+  if (app) { app.speak(text, rate); return; }
   if (!browserVoice) return;
   window.speechSynthesis.cancel();
   const voice = new SpeechSynthesisUtterance(text);
