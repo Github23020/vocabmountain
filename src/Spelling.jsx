@@ -3,7 +3,7 @@ import ResultHeading from "./ResultHeading";
 import { hasVoice, speak, stopSpeaking } from "./speech";
 import { addTricky, allSets, aroundWord, compareSpelling, GRE_LEVEL, greGroups, greWordCount, levelCheck, markedParts, PASS, spellingLevels, trickyEntries } from "./spellingSets";
 import { pick } from "./typingLessons";
-import { Icon } from "./ui";
+import { Icon, Urdu } from "./ui";
 import { useSaved } from "./useSaved";
 import { shuffle } from "./words";
 
@@ -17,7 +17,7 @@ function WordList({ words }) {
       {words.map((entry) => (
         <li key={entry.word}>
           <button type="button" onClick={() => speak(entry.word)} aria-label={`Hear ${entry.word}`}><Icon name="sound" /></button>
-          <div><Marked parts={markedParts(entry.marked)} /><small>{entry.text ?? entry.meaning}</small></div>
+          <div><Marked parts={markedParts(entry.marked)} /><small>{entry.text ?? entry.meaning}</small>{entry.urdu && <Urdu>{entry.urdu}</Urdu>}</div>
         </li>
       ))}
     </ul>
@@ -86,7 +86,7 @@ function Round({ title, words, check, onAnswer, onDone, onExit }) {
           <button type="button" onClick={then(() => setState({ ...state, note: `It starts with ${entry.word[0]} and has ${entry.word.length} letters.` }))}>Hint</button>
         </div>
         {!hasVoice() && <p className="fine-print">If you hear nothing, use the {entry.text ? "sentence" : "meaning"} and the hint.</p>}
-        <p className="passage">{!entry.text && <small>Meaning </small>}<WithGap text={entry.text ?? entry.meaning} word={entry.word} /></p>
+        <p className="passage">{!entry.text && <small>Meaning </small>}<WithGap text={entry.text ?? entry.meaning} word={entry.word} />{entry.urdu && <Urdu>{entry.urdu}</Urdu>}</p>
         <div className="spell-row">
           <input ref={box} type="text" value={typed} readOnly={step === "right"} data-right={step === "right" || undefined} onChange={(event) => setState({ ...state, typed: event.target.value })} aria-label="Type the word" placeholder="Type the word" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck="false" enterKeyHint="go" />
           <button type="submit" className="primary">{step === "right" ? "Next" : "Check"}</button>

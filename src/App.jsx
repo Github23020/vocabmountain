@@ -151,6 +151,7 @@ export default function App() {
     storage.saveSettings(next);
     setSettings(next);
   }
+  const toggleUrdu = () => changeSetting("urdu", !settings.urdu);
   function changeTab(value) {
     setTab(value);
     setOpen(false);
@@ -232,6 +233,7 @@ export default function App() {
     saveNote,
     speak: () => speak(current.word),
     bookmark: toggleBookmark,
+    urdu: toggleUrdu,
     previous: () => step(-1),
     next: () => step(1),
   };
@@ -251,6 +253,7 @@ export default function App() {
       searchRef.current?.focus();
       return;
     }
+    if (key === "u") return toggleUrdu();
     if (!current) return;
     const shortcuts = {
       ArrowUp: () => step(-1),
@@ -291,7 +294,7 @@ export default function App() {
   const canRearrange = order === "shuffleAll" || order === "shuffleGroups" || order === "color";
 
   return (
-    <div className="app">
+    <div className="app" data-urdu={settings.urdu || undefined}>
       {!inside && (
         <header className="site-header">
           <span className="brand"><Icon name="mountain" size={22} /> WordPeak</span>
@@ -361,6 +364,7 @@ export default function App() {
             <button type="button" aria-pressed={tab === "similar"} onClick={() => changeTab("similar")}><Icon name="list" size={16} /> Similar words</button>
             <button type="button" aria-pressed={tab === "practice"} onClick={() => changeTab("practice")}><Icon name="target" size={16} /> Practice</button>
             {!inside && <button type="button" aria-pressed={tab === "writing"} onClick={() => changeTab("writing")}><Icon name="pen" size={16} /> Writing</button>}
+            <Toggle label={<>Urdu meanings <kbd>U</kbd></>} checked={settings.urdu} onChange={toggleUrdu} />
             {(tab === "mountain" || tab === "similar") && (
               <label className="search">
                 <Icon name="search" size={15} />
@@ -421,7 +425,7 @@ export default function App() {
       </main>
 
       {open && current && (
-        <Definition word={current} day={tab === "similar" ? LAST_DAY : day} onPickSimilar={tab === "cards" ? undefined : pickSimilar} grade={tab === "similar" ? latest[current.id]?.value : grades[current.id]} note={notes[current.word] ?? ""} bookmarked={bookmarks.includes(current.word)} center={settings.center} actions={actions} onClose={() => setOpen(false)} />
+        <Definition word={current} day={tab === "similar" ? LAST_DAY : day} onPickSimilar={tab === "cards" ? undefined : pickSimilar} grade={tab === "similar" ? latest[current.id]?.value : grades[current.id]} note={notes[current.word] ?? ""} bookmarked={bookmarks.includes(current.word)} center={settings.center} urdu={settings.urdu} actions={actions} onClose={() => setOpen(false)} />
       )}
       {resetting && (
         <Dialog label="Reset grades" className="confirm" onClose={() => setResetting(null)}>

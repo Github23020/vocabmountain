@@ -64,7 +64,7 @@ export const saveBookmarks = (words) => localStorage.setItem(BOOKMARKS_KEY, JSON
 export const loadSolved = () => readJson(SOLVED_KEY, []);
 export const saveSolved = (ids) => localStorage.setItem(SOLVED_KEY, JSON.stringify(ids));
 
-export const loadSettings = () => ({ closeOnMove: false, center: true, showPrevious: false, ...readJson(SETTINGS_KEY, {}) });
+export const loadSettings = () => ({ closeOnMove: false, center: true, showPrevious: false, urdu: true, ...readJson(SETTINGS_KEY, {}) });
 export const saveSettings = (settings) => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 
 // Spelling, typing and writing results, each under its own name.

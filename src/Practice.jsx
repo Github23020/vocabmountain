@@ -3,7 +3,7 @@ import { Meaning } from "./Definition";
 import GreRound from "./GreRound";
 import { greIn, makeGreRound, makeRound, signals, withPartners } from "./quiz";
 import { loadSolved, saveSolved } from "./storage";
-import { Icon, Select } from "./ui";
+import { Icon, Select, Urdu } from "./ui";
 import { groups } from "./words";
 
 const RANGES = [5, 10, 15, 20, 25, groups.length].map((last) => [last, last === groups.length ? `All ${last} groups` : `Groups 1–${last}`]);
@@ -71,7 +71,7 @@ function Result({ total, missed, onRetry, onForgot, onExit }) {
       <h2>You got {total - missed.length} of {total}</h2>
       {missed.length > 0 && (
         <ul className="missed">
-          {missed.map((word) => <li key={word.id}><strong>{word.word}</strong> {word.meanings.join("; ")}</li>)}
+          {missed.map((word) => <li key={word.id}><strong>{word.word}</strong> {word.meanings.join("; ")} <Urdu>{word.urdu.join("؛ ")}</Urdu></li>)}
         </ul>
       )}
       <div className="session-actions">

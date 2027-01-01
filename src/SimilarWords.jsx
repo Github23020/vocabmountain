@@ -1,3 +1,5 @@
+import { Urdu } from "./ui";
+
 // Hues stay between teal and pink so a tag never looks like a green or red grade.
 const hue = (number) => 185 + ((number * 53) % 135);
 
@@ -10,7 +12,7 @@ export function SimilarTag({ set }) {
 export default function SimilarWords({ word, day, onPick }) {
   return word.similar.map((set) => (
     <div key={set.number} className="similar">
-      <p><strong>Same meaning</strong> <SimilarTag set={set} /> {set.meaning}</p>
+      <p><strong>Same meaning</strong> <SimilarTag set={set} /> {set.meaning} <Urdu>{set.urdu}</Urdu></p>
       <ul>
         {set.words.filter((entry) => entry.word !== word.word).map((entry) => {
           const label = <>{entry.word} <small>Group {entry.group}</small></>;

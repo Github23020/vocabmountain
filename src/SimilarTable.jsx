@@ -1,5 +1,5 @@
 import { SimilarTag } from "./SimilarWords";
-import { Icon } from "./ui";
+import { Icon, Urdu } from "./ui";
 import { entryId, wordNamed } from "./words";
 
 const GRADE = { g: ["check", "known"], r: ["close", "to review"] };
@@ -17,7 +17,7 @@ export default function SimilarTable({ sets, latest, picked, onPick }) {
           return (
             <tr key={set.number}>
               <td><SimilarTag set={set} /></td>
-              <th scope="row">{set.meaning}</th>
+              <th scope="row">{set.meaning} <Urdu>{set.urdu}</Urdu></th>
               <td>
                 <div className="chips">
                   {set.words.map(({ word, group }) => {

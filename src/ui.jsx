@@ -32,6 +32,9 @@ export function Toggle({ label, checked, onChange }) {
   );
 }
 
+// Shown or hidden by the Urdu switch, through a mark on the whole app.
+export const Urdu = ({ children }) => <span className="urdu" lang="ur" dir="rtl">{children}</span>;
+
 // After a mouse choice the menu gives up focus, so the arrow keys go back to moving between words.
 export function Select({ label, value, options, onChange }) {
   const usedPointer = useRef(false);

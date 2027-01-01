@@ -1,5 +1,6 @@
 import vocabData from "./data/GregMat_Vocab_3_Updated.json";
 import similarWords from "./data/similar-words.json";
+import urduMeanings from "./data/urdu-meanings.json";
 import pictures from "./data/word-pictures.json";
 
 const COLUMN_SIZE = 30;
@@ -10,9 +11,10 @@ const splitMeanings = (text) => text.split(/(?:^|\s)\d+\.\s+/).map((part) => par
 const firstGroup = (word) => Object.values(vocabData).find((group) => group.words.some((entry) => entry.word === word)).Group;
 
 // Words that mean the same thing share one numbered tag. The file lists them in the order they meet on the mountain.
-export const similarSets = similarWords.map(({ meaning, words }, index) => ({
+export const similarSets = similarWords.map(({ meaning, urdu, words }, index) => ({
   number: index + 1,
   meaning,
+  urdu,
   words: words.map((word) => ({ word, group: firstGroup(word) })),
 }));
 
@@ -25,6 +27,7 @@ export const groups = Object.values(vocabData).map((group) => ({
     id: `${group.Group}:${word.word}`,
     group: group.Group,
     meanings: splitMeanings(word.definition),
+    urdu: urduMeanings[word.word], // one for each of the meanings
     similar: similarSets.filter((set) => set.words.some((entry) => entry.word === word.word)),
     // Most synonym lists in the data are only pieces of the definition, and some of those are wrong.
     synonyms: word.synonyms.filter((synonym) => !word.definition.toLowerCase().includes(synonym.toLowerCase())),

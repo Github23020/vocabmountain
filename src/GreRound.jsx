@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import { answersIn, isComplete, isRight } from "./quiz";
-import { Icon } from "./ui";
+import { Icon, Urdu } from "./ui";
 import { wordNamed } from "./words";
 
 const ROMAN = ["i", "ii", "iii"];
@@ -27,7 +27,7 @@ function Passage({ question, filled }) {
 }
 
 const WordMeanings = ({ words }) => (
-  <ul className="word-meanings">{words.map((word) => <li key={word}><strong>{word}</strong> {wordNamed.get(word).meanings.join("; ")}</li>)}</ul>
+  <ul className="word-meanings">{words.map((word) => <li key={word}><strong>{word}</strong> {wordNamed.get(word).meanings.join("; ")} <Urdu>{wordNamed.get(word).urdu.join("؛ ")}</Urdu></li>)}</ul>
 );
 
 function Question({ question, picks, checked, onPick }) {

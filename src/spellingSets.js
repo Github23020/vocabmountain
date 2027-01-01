@@ -21,7 +21,7 @@ const greSets = groups.flatMap((group) => [0, 10, 20].map((from) => ({
   range: `${from + 1}–${from + 10}`,
   title: `GRE words: Group ${group.number}, ${from + 1}–${from + 10}`,
   tip: "These words are on your mountain. Read the meaning as you type, so you learn both at once.",
-  words: group.words.slice(from, from + 10).map(({ word, definition }) => ({ word, marked: word, meaning: definition, also: [] })),
+  words: group.words.slice(from, from + 10).map(({ word, definition, urdu }) => ({ word, marked: word, meaning: definition, urdu: urdu.join("؛ "), also: [] })),
 })));
 
 export const spellingLevels = levels.map(({ name, step, about }, index) => ({ name, step, about, number: index + 1, sets: sets.filter((set) => set.level === index + 1) }));

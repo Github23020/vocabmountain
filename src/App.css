@@ -1,3 +1,6 @@
+/* Loaded only when Urdu is on the page. */
+@font-face { font-family: "Nastaliq"; src: url("@fontsource-variable/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
 :root {
   --ink: #17233a;
   --muted: #59677f;
@@ -71,7 +74,8 @@ h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
 .tabs { display: flex; scroll-margin-top: 90px; flex-wrap: wrap; align-items: end; gap: 6px; margin: 18px 0 20px; border-bottom: 1px solid var(--line); }
 .tabs > button { margin-bottom: -1px; border-color: transparent; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; color: var(--muted); font-weight: 600; }
 .tabs > button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.search { display: flex; align-items: center; gap: 7px; width: 230px; margin: 0 0 8px auto; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+.tabs .toggle { margin: 0 0 8px auto; }
+.search { display: flex; align-items: center; gap: 7px; width: 230px; margin: 0 0 8px 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
 .search:focus-within { border-color: var(--accent); }
 .search input { flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: none; color: var(--ink); font-size: 14px; }
 
@@ -108,6 +112,11 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
 .docked .definition-text { min-height: 0; }
 .part-of-speech { font-weight: 700; }
 .meanings { font-size: 18px; }
+[lang="ur"] { font-family: "Nastaliq", "Urdu Typesetting", "Noto Nastaliq Urdu", serif; font-style: normal; }
+.urdu { display: block; width: fit-content; color: var(--accent); font-size: 18px; font-weight: 500; line-height: 2.1; letter-spacing: 0; }
+.app:not([data-urdu]) .urdu { display: none; }
+.key-button [lang="ur"] { font-size: 13px; line-height: 20px; }
+.key-button[aria-pressed="true"]:has([lang="ur"]) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .example { margin-top: 10px; font-style: italic; }
 .synonyms-title { margin-top: 14px; color: var(--accent); font-weight: 700; }
 .similar { margin-top: 14px; }
@@ -313,11 +322,11 @@ dialog::backdrop { background: rgba(18, 32, 66, .38); }
   .set-known::after { content: " known"; }
 }
 @media (max-width: 640px) {
-  .saved-note, .arrows, .search kbd, .definition kbd, .flashcard kbd { display: none; }
+  .saved-note, .arrows, .search kbd, .toggle kbd, .definition kbd, .flashcard kbd { display: none; }
   .resets { margin-left: 0; }
   .keys { flex-wrap: nowrap; overflow-x: auto; margin: 0 -8px; padding: 2px 8px; scrollbar-width: none; }
   .keys button { flex: none; min-height: 40px; }
-  .search { width: 100%; order: -1; }
+  .search { width: 100%; margin-left: 0; order: -1; }
   .mountain { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
   .chips button { min-height: 40px; }
   .cell { min-height: 40px; padding: 3px 7px; overflow-wrap: anywhere; }
