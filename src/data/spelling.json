@@ -1,0 +1,517 @@
+[
+  {
+    "name": "Everyday words",
+    "step": "Basic",
+    "about": "Short words you write all the time.",
+    "sets": [
+      {
+        "title": "Daily words",
+        "tip": "Say every part slowly as you type it, even the quiet ones: Wed-nes-day, Feb-ru-ary, diff-er-ent.",
+        "words": [
+          ["bec[au]se","She stayed home because it rained."],
+          ["fr[ie]nd","My best friend lives next door."],
+          ["pe[o]ple","Many people take the train."],
+          ["We[dnes]day","The test is on Wednesday."],
+          ["Feb[ru]ary","It often snows in February."],
+          ["befor[e]","Read the question before you answer."],
+          ["ag[ai]n","Please say that again."],
+          ["al[w]ays","He always arrives early."],
+          ["ans[w]er","Write your answer here."],
+          ["dif[fer]ent","The twins have different ideas."]
+        ]
+      },
+      {
+        "title": "Silent letters",
+        "tip": "Some letters are written but not heard: k before n, w before r, b after m.",
+        "words": [
+          ["[k]now","I know the way to the station."],
+          ["[w]rite","Please write your name at the top."],
+          ["[k]nife","Cut the bread with a knife."],
+          ["com[b]","She pulled a comb through her hair."],
+          ["i[s]land","They sailed to a small island."],
+          ["lis[t]en","Please listen to the teacher."],
+          ["ca[l]m","Stay calm during the test."],
+          ["ha[l]f","Only half of the class came."],
+          ["[h]onest","Give me an honest answer."],
+          ["autum[n]","Leaves fall in autumn."]
+        ]
+      },
+      {
+        "title": "i before e",
+        "tip": "Write ie for the “ee” sound (believe), but ei after c (receive). A few words, such as weird and neighbor, do not follow the rule.",
+        "words": [
+          ["bel[ie]ve","I believe your story."],
+          ["rec[ei]ve","You will receive a letter soon."],
+          ["p[ie]ce","He ate a piece of cake."],
+          ["c[ei]ling","The lamp hangs from the ceiling."],
+          ["f[ie]ld","Cows stood in the field."],
+          ["ch[ie]f","The chief reason is the cost."],
+          ["w[ei]rd","We heard a weird noise."],
+          ["n[ei]ghbor","Our neighbor has two dogs.","neighbour"],
+          ["rec[ei]pt","Keep the receipt from the shop."],
+          ["ach[ie]ve","You can achieve your goal."]
+        ]
+      },
+      {
+        "title": "Words that sound alike",
+        "tip": "Each of these sounds like another word, or nearly so. Let the sentence tell you which one you need.",
+        "words": [
+          ["th[ei]r","The students opened their books."],
+          ["th[er]e","Put the bag over there."],
+          ["t[oo]","This soup is too hot."],
+          ["who[se]","I wonder whose coat this is."],
+          ["you[r]","Is this your pen?"],
+          ["it[s]","The dog hurt its leg."],
+          ["p[ea]ce","Both sides wanted peace, not war."],
+          ["w[ea]ther","Cold weather is on the way."],
+          ["w[he]ther","Ask whether the shop is open."],
+          ["th[a]n","Gold costs more than silver."]
+        ]
+      },
+      {
+        "title": "Double letters",
+        "tip": "Learn where the pair is. “Tomorrow” has one m and two r’s. “Address” and “success” have two pairs each.",
+        "words": [
+          ["tomo[rr]ow","The exam is tomorrow."],
+          ["begi[nn]ing","Start at the beginning."],
+          ["su[mm]er","We swim in the lake every summer."],
+          ["le[tt]er","A letter came from the bank."],
+          ["ha[pp]en","Accidents can happen fast."],
+          ["a[dd]re[ss]","Write your address on the form."],
+          ["su[cc]e[ss]","Hard work led to success."],
+          ["di[nn]er","We eat dinner at eight."],
+          ["o[ff]ice","Her office is on the top floor."],
+          ["a[cc]ident","He was hurt in an accident."]
+        ]
+      },
+      {
+        "title": "Numbers, time and school",
+        "tip": "“Four” loses its u in forty. “Nine” loses its e in ninth. “Calendar” and “grammar” both end in -ar.",
+        "words": [
+          ["f[o]rty","She is forty years old."],
+          ["eig[hth]","He finished eighth in the race."],
+          ["ni[n]th","We live on the ninth floor."],
+          ["twel[f]th","Her birthday is on the twelfth of May."],
+          ["min[u]te","Wait a minute, please."],
+          ["s[c]ience","Physics is a science."],
+          ["lib[r]ary","I borrowed this book from the library."],
+          ["gram[mar]","Check the grammar in this sentence."],
+          ["calend[ar]","Mark the date on your calendar."],
+          ["hun[dred]","A century is a hundred years."]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spelling rules",
+    "step": "Elementary",
+    "about": "Six rules that fix hundreds of words.",
+    "sets": [
+      {
+        "title": "Drop the silent e",
+        "tip": "Drop a final e before an ending that starts with a vowel: hope, hoping. Keep it before a consonant: hopeful. Two exceptions: argument and truly.",
+        "words": [
+          ["ho[p]ing","I was hoping to see you."],
+          ["wri[t]ing","Her writing is easy to read."],
+          ["ma[k]ing","He is making tea."],
+          ["co[m]ing","Winter is coming soon."],
+          ["hop[e]ful","We are hopeful about the results."],
+          ["valu[a]ble","This is a valuable lesson."],
+          ["car[e]ful","Be careful with the glass."],
+          ["excit[e]ment","The crowd was full of excitement."],
+          ["arg[um]ent","They had an argument about money."],
+          ["tr[ul]y","I am truly sorry."]
+        ]
+      },
+      {
+        "title": "Keep the e after c and g",
+        "tip": "Keep the e before -able and -ous when it makes c or g soft: notice, noticeable; courage, courageous.",
+        "words": [
+          ["notic[e]able","There was a noticeable change in her mood."],
+          ["manag[e]able","Break the work into manageable parts."],
+          ["courag[e]ous","It was a courageous decision."],
+          ["chang[e]able","The weather here is changeable."],
+          ["outrag[e]ous","The price was outrageous."],
+          ["knowledg[e]able","Our guide was knowledgeable about birds."],
+          ["advantag[e]ous","The new law is advantageous to farmers."],
+          ["replac[e]able","Every part of the machine is replaceable."],
+          ["peac[e]able","They found a peaceable way to settle it."],
+          ["servic[e]able","The old car is still serviceable."]
+        ]
+      },
+      {
+        "title": "Double the last letter",
+        "tip": "Double the last letter when the word ends in one vowel and one consonant and the stress is at the end: refer, referred. Do not double it when the stress comes earlier: open, opening.",
+        "words": [
+          ["ru[nn]ing","She goes running at dawn."],
+          ["sto[pp]ed","The bus stopped suddenly."],
+          ["occu[rr]ed","The same mistake occurred twice."],
+          ["refe[rr]ed","He referred to an old study."],
+          ["prefe[rr]ed","Most people preferred the first plan."],
+          ["commi[tt]ed","She is committed to the project."],
+          ["regre[tt]ed","He regretted his choice."],
+          ["ope[n]ing","The opening chapter is short."],
+          ["happe[n]ed","Nobody saw what happened."],
+          ["benefi[t]ed","Everyone benefited from the change.","benefitted"]
+        ]
+      },
+      {
+        "title": "Change y to i",
+        "tip": "After a consonant, y becomes i before an ending: happy, happiness. It stays before -ing (studying) and after a vowel (played).",
+        "words": [
+          ["happ[i]ness","Money cannot buy happiness."],
+          ["stud[i]ed","They studied all night."],
+          ["stud[y]ing","I am studying for the GRE."],
+          ["beaut[i]ful","The view was beautiful."],
+          ["bus[i]ness","She started a small business."],
+          ["eas[i]ly","He won easily."],
+          ["lonel[i]ness","Living alone can bring loneliness."],
+          ["countr[ie]s","Many countries signed the treaty."],
+          ["carr[i]ed","The river carried the boat away."],
+          ["pla[y]ed","The children played in the park."]
+        ]
+      },
+      {
+        "title": "Plurals",
+        "tip": "Add -es after s, x, ch and sh, and to potato and hero. Many words that end in f or fe change to -ves, but roof does not. Some words keep an old form: children, criteria.",
+        "words": [
+          ["box[es]","Pack the books in boxes."],
+          ["church[es]","The town has three churches."],
+          ["kni[ves]","Sharp knives are safer than dull ones."],
+          ["hal[ves]","Cut the orange into halves."],
+          ["potato[es]","Boil the potatoes for ten minutes."],
+          ["hero[es]","The firefighters were called heroes."],
+          ["anal[yses]","Several analyses gave the same result."],
+          ["criteri[a]","Two criteria decide the winner."],
+          ["child[ren]","The children are asleep."],
+          ["roo[fs]","Snow covered the roofs."]
+        ]
+      },
+      {
+        "title": "Beginnings: mis-, dis-, un-",
+        "tip": "A beginning never changes the word after it. Mis + spell is misspell, with two s’s. Dis + appear is disappear, with one s.",
+        "words": [
+          ["mi[ss]pell","It is easy to misspell long words."],
+          ["di[sa]ppear","Old customs disappear slowly."],
+          ["di[sa]ppoint","I do not want to disappoint you."],
+          ["u[nn]ecessary","Cut every unnecessary word."],
+          ["di[ss]atisfied","Many customers were dissatisfied."],
+          ["i[ll]egal","Parking here is illegal."],
+          ["i[rr]egular","Her visits are irregular."],
+          ["i[mm]ature","His reply was immature."],
+          ["re[c]ommend","I recommend this book."],
+          ["ove[rr]ule","The court may overrule the decision."]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Endings and mix-ups",
+    "step": "Intermediate",
+    "about": "Word endings and pairs that even good writers confuse.",
+    "sets": [
+      {
+        "title": "-able or -ible",
+        "tip": "Use -able after a whole word: comfort, comfortable. Use -ible after many parts that are not words: poss-, vis-. Words such as flexible, accessible and sensible must be learned by eye.",
+        "words": [
+          ["reli[a]ble","We need a reliable source."],
+          ["poss[i]ble","It is possible to finish today."],
+          ["respons[i]ble","Who is responsible for this?"],
+          ["comfort[a]ble","This chair is comfortable."],
+          ["vis[i]ble","Stars are visible at night."],
+          ["flex[i]ble","My schedule is flexible."],
+          ["accept[a]ble","That excuse is not acceptable."],
+          ["access[i]ble","The museum is accessible by bus."],
+          ["sens[i]ble","That sounds like a sensible plan."],
+          ["inevit[a]ble","Some change is inevitable."]
+        ]
+      },
+      {
+        "title": "-ance, -ence, -ant, -ent",
+        "tip": "You cannot hear the difference, so learn these in pairs: relevant goes with relevance, different with difference, persistent with persistence.",
+        "words": [
+          ["exist[e]nce","The letter proves the existence of a secret plan."],
+          ["import[a]nce","Nobody doubts the importance of sleep."],
+          ["differ[e]nce","There is a big difference between them."],
+          ["appear[a]nce","His sudden appearance surprised us."],
+          ["independ[e]nt","She is an independent thinker."],
+          ["relev[a]nt","Use only relevant examples."],
+          ["persist[e]nt","A persistent cough kept him awake."],
+          ["guid[a]nce","Ask a teacher for guidance."],
+          ["audi[e]nce","The audience began to clap."],
+          ["resist[a]nce","The plan met strong resistance."]
+        ]
+      },
+      {
+        "title": "-tion, -sion, -cian",
+        "tip": "Use -cian for people and their jobs: physician. Use -ssion after words in -ss or -mit: discuss, discussion; permit, permission. Verbs in -de and -nd usually give -sion: decide, decision; extend, extension.",
+        "words": [
+          ["atten[t]ion","Pay attention to the signs."],
+          ["deci[s]ion","It was a hard decision."],
+          ["discu[ss]ion","The discussion lasted an hour."],
+          ["permi[ss]ion","Ask permission before you leave."],
+          ["physi[c]ian","The physician checked her heart."],
+          ["conclu[s]ion","The evidence supports this conclusion."],
+          ["expl[a]nation","He gave a short explanation."],
+          ["politi[c]ian","The politician changed her mind."],
+          ["exten[s]ion","I asked for an extension of the deadline."],
+          ["pron[u]nciation","Check the pronunciation in a dictionary."]
+        ]
+      },
+      {
+        "title": "Pairs people mix up",
+        "tip": "Read the whole sentence first. Affect is usually the verb and effect the noun. Advice is the noun and advise the verb.",
+        "words": [
+          ["[a]ffect","Lack of sleep will affect your score."],
+          ["[e]ffect","The drug had no effect."],
+          ["l[o]se","Try not to lose your keys."],
+          ["l[oo]se","One screw on the door is loose."],
+          ["qui[et]","The library was quiet."],
+          ["qui[te]","I am not quite ready."],
+          ["princip[le]","She refused on principle."],
+          ["princip[al]","The school principal spoke first."],
+          ["advi[c]e","He gave me good advice."],
+          ["advi[s]e","I advise you to wait."]
+        ]
+      },
+      {
+        "title": "Vowels you cannot hear",
+        "tip": "Find a small word inside: de-finite-ly has finite, sep-a-rate has a rat, environ-ment has iron, govern-ment has govern.",
+        "words": [
+          ["defin[ite]ly","I will definitely come."],
+          ["sep[a]rate","Keep the two piles separate."],
+          ["desp[e]rate","They were desperate for help."],
+          ["priv[ile]ge","Voting is a right, not a privilege."],
+          ["gover[n]ment","The government raised taxes."],
+          ["envir[on]ment","Plastic harms the environment."],
+          ["int[e]resting","That is an interesting idea."],
+          ["temp[er]ature","The temperature fell at night."],
+          ["cat[e]gory","Each item belongs to one category."],
+          ["med[i]cine","Take the medicine twice a day."]
+        ]
+      },
+      {
+        "title": "Often wrong",
+        "tip": "“Accommodate” has room for two c’s and two m’s. “Necessary” has one c and two s’s. “Until” has only one l.",
+        "words": [
+          ["ne[c]e[ss]ary","Sleep is necessary for health."],
+          ["a[cc]o[mm]odate","The hall can accommodate 300 people."],
+          ["emba[rr]a[ss]","Please do not embarrass me."],
+          ["rest[au]rant","We ate at a small restaurant."],
+          ["s[ch]edule","The train is behind schedule."],
+          ["reco[g]nize","I did not recognize his voice.","recognise"],
+          ["su[r]prise","The news came as a surprise."],
+          ["prob[ab]ly","It will probably rain."],
+          ["unti[l]","Wait until the bell rings."],
+          ["breath[e]","It was hard to breathe in the smoke."]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Essay words",
+    "step": "Upper intermediate",
+    "about": "The words you need most in a GRE essay.",
+    "sets": [
+      {
+        "title": "Linking words",
+        "tip": "Most of these are short words pushed together: never + the + less, there + fore, where + as. “Although” has only one l.",
+        "words": [
+          ["therefor[e]","The sample was small; therefore, the result is weak."],
+          ["furth[er]more","The plan is slow and, furthermore, expensive."],
+          ["never[the]less","The task was hard; nevertheless, they finished it."],
+          ["conse[que]ntly","Rain fell for weeks and, consequently, the river rose."],
+          ["a[l]though","She went to work although she was ill."],
+          ["more[o]ver","The method is cheap and, moreover, safe."],
+          ["where[as]","He likes cities, whereas she prefers villages."],
+          ["simil[ar]ly","Prices rose, and wages similarly went up."],
+          ["mean[wh]ile","He cooked; meanwhile, she set the table."],
+          ["d[e]spite","They went out despite the storm."]
+        ]
+      },
+      {
+        "title": "Making an argument",
+        "tip": "“Persuasive” has one s in the middle and “assumption” hides a p. “Exaggerate” has two g’s but one r.",
+        "words": [
+          ["evid[e]nce","There is no evidence for this claim."],
+          ["assum[p]tion","The argument rests on a false assumption."],
+          ["persua[s]ive","Her speech was persuasive."],
+          ["controver[s]ial","The new law is controversial."],
+          ["signifi[c]ant","There was a significant rise in sales."],
+          ["hypoth[e]sis","The data support the hypothesis."],
+          ["p[er]spective","Try to see it from another perspective."],
+          ["contradi[ct]","The two reports contradict each other."],
+          ["exa[gg]erate","Do not exaggerate the danger."],
+          ["criti[c]ism","He took the criticism well."]
+        ]
+      },
+      {
+        "title": "Society",
+        "tip": "There is no e after the p in “development”. “Parliament” hides an i before the a.",
+        "words": [
+          ["soci[e]ty","Laws hold a society together."],
+          ["te[ch]nology","New technology changes how we work."],
+          ["devel[op]ment","Child development takes time."],
+          ["comp[e]tition","Fair competition lowers prices."],
+          ["co[mm]unity","The whole community helped."],
+          ["o[pp]ortunity","This is a rare opportunity."],
+          ["responsib[i]lity","Parents share the responsibility."],
+          ["citiz[e]n","Every citizen may vote."],
+          ["parl[ia]ment","The law passed through parliament."],
+          ["econ[o]mic","The country faces an economic crisis."]
+        ]
+      },
+      {
+        "title": "Learning and work",
+        "tip": "“Knowledge” is know + ledge. “Curious” loses its u in curiosity. “Professor” has one f and two s’s.",
+        "words": [
+          ["inte[ll]igence","Tests do not measure every kind of intelligence."],
+          ["know[ledge]","Reading builds knowledge."],
+          ["curi[o]sity","Her curiosity led her to chemistry."],
+          ["di[sc]ipline","Learning a language takes discipline."],
+          ["creativ[i]ty","Strict rules can limit creativity."],
+          ["ach[ie]vement","Finishing the race was a great achievement."],
+          ["pro[f]e[ss]or","The professor wrote the book."],
+          ["exper[ie]nce","Work experience is useful."],
+          ["exper[i]ment","The experiment failed twice."],
+          ["res[ea]rch","Her research took ten years."]
+        ]
+      },
+      {
+        "title": "Describing words",
+        "tip": "“Beneficial” takes c and “essential” takes t, though they sound the same. “Apparent” has two p’s and one r.",
+        "words": [
+          ["practi[cal]","We need a practical answer."],
+          ["e[ff]icient","The new engine is more efficient."],
+          ["su[ff]icient","We do not have sufficient time."],
+          ["benefi[c]ial","Exercise is beneficial to health."],
+          ["essen[t]ial","Water is essential for life."],
+          ["genu[ine]","His concern was genuine."],
+          ["freq[ue]nt","He is a frequent visitor."],
+          ["a[pp]arent","The reason soon became apparent."],
+          ["a[pp]ropriate","Wear appropriate shoes for the climb."],
+          ["uni[que]","Every voice is unique."]
+        ]
+      },
+      {
+        "title": "Doing words",
+        "tip": "“Acquire” starts with ac-, like acknowledge. “Guarantee” has u after g. American spelling uses -ize and -yze.",
+        "words": [
+          ["anal[yz]e","The team will analyze the results.","analyse"],
+          ["empha[siz]e","I want to emphasize one point.","emphasise"],
+          ["a[ck]nowledge","He refused to acknowledge his mistake."],
+          ["demonstr[a]te","These figures demonstrate the problem."],
+          ["g[ua]rantee","Nobody can guarantee success."],
+          ["a[cq]uire","Children acquire language quickly."],
+          ["incr[ea]se","Taxes will increase next year."],
+          ["i[ll]ustrate","This story helps to illustrate my point."],
+          ["just[i]fy","You must justify every expense."],
+          ["infl[ue]nce","Parents influence their children."]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hard words",
+    "step": "Advanced",
+    "about": "Words that catch out even strong spellers.",
+    "sets": [
+      {
+        "title": "From French",
+        "tip": "French words keep French vowels: eu in entrepreneur, eau in bureaucracy, ou in camouflage, ei in surveillance.",
+        "words": [
+          ["bur[eau]cracy","The permit was delayed by bureaucracy."],
+          ["entrepren[eu]r","The young entrepreneur sold her company."],
+          ["l[iai]son","She acts as a liaison between the teams."],
+          ["man[eu]ver","Parking the truck was a difficult maneuver.","manoeuvre"],
+          ["surv[ei]llance","The building is under surveillance."],
+          ["co[nn]oi[ss]eur","He is a connoisseur of tea."],
+          ["reco[nn]ai[ss]ance","The pilots flew a reconnaissance mission."],
+          ["bou[que]t","She carried a bouquet of roses."],
+          ["cam[ou]flage","The camouflage on its wings hid the moth."],
+          ["sil[hou]ette","We saw his silhouette in the window."]
+        ]
+      },
+      {
+        "title": "From Greek",
+        "tip": "In Greek words, ph sounds like f, ch sounds like k, y can sound like i, and the p in ps- and pn- is silent.",
+        "words": [
+          ["[ps]ychology","She studied psychology at college."],
+          ["[pn]eumonia","The patient had pneumonia."],
+          ["phenom[e]non","Lightning is a natural phenomenon."],
+          ["h[ie]rarchy","The army has a strict hierarchy."],
+          ["r[hy]thm","The drummer kept a steady rhythm."],
+          ["ar[ch]itecture","The city is famous for its architecture."],
+          ["[ch]aracteristic","Patience is a characteristic of good teachers."],
+          ["para[ll]el","The road runs parallel to the river."],
+          ["[ch]ronological","List the events in chronological order."],
+          ["hypocri[s]y","Voters were tired of the hypocrisy."]
+        ]
+      },
+      {
+        "title": "Double trouble",
+        "tip": "Count the pairs. “Millennium” has two l’s and two n’s. “Possession” has four s’s. “Harass” has only one r.",
+        "words": [
+          ["mi[ll]e[nn]ium","Fireworks greeted the new millennium."],
+          ["co[mm]i[tt]ee","The committee meets on Mondays."],
+          ["po[ss]e[ss]ion","The painting is her most valued possession."],
+          ["questio[nn]aire","Please fill in the questionnaire."],
+          ["o[cc]u[rr]ence","Floods are a common occurrence here."],
+          ["a[gg]re[ss]ive","The dog became aggressive."],
+          ["Medite[rr]anean","They sailed across the Mediterranean."],
+          ["ha[r]a[ss]","It is a crime to harass people."],
+          ["a[ss]a[ss]ination","The assassination shocked the nation."],
+          ["inte[rr]upt","Please do not interrupt me."]
+        ]
+      },
+      {
+        "title": "Hidden letters",
+        "tip": "The pair sc often sounds like one letter: science is inside conscience and conscientious. The b in subtle is silent.",
+        "words": [
+          ["con[sci]entious","A conscientious student checks every answer."],
+          ["fa[sc]inating","The lecture was fascinating."],
+          ["di[sc]ern","It was hard to discern the truth."],
+          ["con[sci]ence","His conscience troubled him."],
+          ["con[sci]ous","She was conscious of the noise."],
+          ["su[b]tle","There is a subtle difference in taste."],
+          ["a[c]quie[sc]e","The board will acquiesce to the demand."],
+          ["remini[sc]ent","The song is reminiscent of the sixties."],
+          ["di[sc]repancy","There is a discrepancy between the two totals."],
+          ["re[sc]ind","The school may rescind the offer."]
+        ]
+      },
+      {
+        "title": "Vowel traps",
+        "tip": "“Supersede” is the only common word that ends in -sede. “Maintenance” has ten, not tain. “Mischievous” has three parts, not four.",
+        "words": [
+          ["mischi[e]vous","The mischievous boy hid the keys."],
+          ["main[ten]ance","The lift is closed for maintenance."],
+          ["persev[er]ance","Success takes perseverance."],
+          ["super[s]ede","Newer rules supersede the old ones."],
+          ["indispens[a]ble","Clean water is indispensable."],
+          ["irresist[i]ble","The smell of bread was irresistible."],
+          ["accident[ally]","I accidentally deleted the file."],
+          ["con[s]ensus","The group reached a consensus."],
+          ["ex[h]ilarating","The ride was exhilarating."],
+          ["vac[uu]m","Sound cannot travel through a vacuum."]
+        ]
+      },
+      {
+        "title": "Scholarly words",
+        "tip": "“Corroborate” has two r’s, then one. “Sacrilegious” is not spelled like religious. “Ubiquitous” ends in -quitous.",
+        "words": [
+          ["simultan[e]ous","The two explosions were almost simultaneous."],
+          ["quinte[ss]ential","Paris is the quintessential tourist city."],
+          ["idios[y]ncrasy","His love of odd hats is a harmless idiosyncrasy."],
+          ["co[rr]oborate","Two witnesses corroborate his story."],
+          ["ubi[qui]tous","Phones are now ubiquitous."],
+          ["pl[agi]arism","Copying without credit is plagiarism."],
+          ["ent[hu]siasm","She spoke with great enthusiasm."],
+          ["bel[eague]red","The beleaguered manager resigned."],
+          ["un[a]nimous","The vote was unanimous."],
+          ["sacr[ile]gious","Some people found the joke sacrilegious."]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,189 @@
+{
+  "levels": [
+    {
+      "name": "Just keep writing",
+      "step": "Basic",
+      "minutes": 2,
+      "words": 20,
+      "tip": "Write whatever comes to mind. Do not stop, and do not go back to correct anything.",
+      "prompts": [
+        "Describe the room you are in.",
+        "What did you do yesterday, from morning to night?",
+        "Describe your favorite meal and how it is made.",
+        "Write about a friend you have known for a long time.",
+        "What can you see, hear and smell on your street?",
+        "Describe a journey you remember well.",
+        "What would your perfect day look like?",
+        "Write about something you own and would never sell."
+      ]
+    },
+    {
+      "name": "Say what you think",
+      "step": "Elementary",
+      "minutes": 3,
+      "words": 39,
+      "tip": "Start with your opinion in one sentence. Then give reasons until the time runs out. Use “because” at least twice.",
+      "prompts": [
+        "Is it better to live in a city or in a village?",
+        "Should children have phones at school?",
+        "Is it better to study alone or with friends?",
+        "Should people work from home if they can?",
+        "Are books better than films?",
+        "Is it a good idea to take a year off before university?",
+        "Should every student learn to cook?",
+        "Is it better to plan a trip or to decide on the way?"
+      ]
+    },
+    {
+      "name": "One strong paragraph",
+      "step": "Intermediate",
+      "minutes": 5,
+      "words": 80,
+      "tip": "Write one body paragraph: give one reason, explain it, add a detailed example, then link it back to the topic."
+    },
+    {
+      "name": "Two linked paragraphs",
+      "step": "Upper intermediate",
+      "minutes": 10,
+      "words": 180,
+      "tip": "First paragraph: your position and best reason. Second paragraph: the best point against you, and why your view still holds. Link them with a word such as “however”."
+    },
+    {
+      "name": "The full essay",
+      "step": "Advanced",
+      "minutes": 30,
+      "words": 400,
+      "tip": "Plan on paper for a few minutes, then start. Pick a side, give two reasons with detailed examples, and answer the best point against you. Keep two minutes to read it through."
+    }
+  ],
+  "essays": [
+    {
+      "task": "agree",
+      "text": "The best way to learn a subject is to teach it to someone else."
+    },
+    {
+      "task": "agree",
+      "text": "People are shaped more by their failures than by their successes."
+    },
+    {
+      "task": "agree",
+      "text": "A society that has no patience for slow work will never produce great work."
+    },
+    {
+      "task": "agree",
+      "text": "The easier it becomes to find information, the less people understand."
+    },
+    {
+      "task": "agree",
+      "text": "Most rules exist to protect people from situations that rarely happen."
+    },
+    {
+      "task": "agree",
+      "text": "Travel teaches people more about their own country than about the countries they visit."
+    },
+    {
+      "task": "advice",
+      "text": "Universities should require every student to finish a long project outside his or her own field."
+    },
+    {
+      "task": "advice",
+      "text": "Schools should let students use any tool, including computers, in every examination."
+    },
+    {
+      "task": "advice",
+      "text": "Cities should spend more on small parks in every neighborhood than on a few large ones."
+    },
+    {
+      "task": "advice",
+      "text": "Young people should be advised to choose work they are good at rather than work they enjoy."
+    },
+    {
+      "task": "advice",
+      "text": "Before a new law is passed, the people it affects most should be given the power to change it."
+    },
+    {
+      "task": "claim",
+      "text": "In any field, new ideas come mainly from people who are new to it."
+    },
+    {
+      "task": "claim",
+      "text": "Governments should pay for scientific research only when its practical use is clear."
+    },
+    {
+      "task": "claim",
+      "text": "A leader who changes his or her mind in public loses the trust of the public."
+    },
+    {
+      "task": "claim",
+      "text": "It is more important for a historian to be interesting than to be complete."
+    },
+    {
+      "task": "claim",
+      "text": "Competition brings out the best in people."
+    },
+    {
+      "task": "claim",
+      "text": "Machines that do our work for us make us less capable."
+    },
+    {
+      "task": "views",
+      "text": "Some people think that children should be taught mainly facts. Others think that they should be taught mainly how to ask questions."
+    },
+    {
+      "task": "views",
+      "text": "Some people believe that artists should be paid by the public. Others believe that art should have to support itself."
+    },
+    {
+      "task": "views",
+      "text": "Some people say that old buildings should be kept whenever possible. Others say that land should serve the people who live now."
+    },
+    {
+      "task": "views",
+      "text": "Some people judge a decision by its result. Others judge it by the thinking that led to it."
+    },
+    {
+      "task": "reason",
+      "text": "Claim: Students should not be graded in their first year at university.\nReason: Grades make students avoid subjects that are difficult for them."
+    },
+    {
+      "task": "reason",
+      "text": "Claim: News should be free for everyone.\nReason: People cannot take part in public life without knowing what is happening."
+    },
+    {
+      "task": "reason",
+      "text": "Claim: Teams make better decisions than individuals.\nReason: Each member of a team notices something that the others miss."
+    },
+    {
+      "task": "reason",
+      "text": "Claim: The study of literature belongs in the training of doctors.\nReason: Literature teaches people to understand lives that are not their own."
+    },
+    {
+      "task": "policy",
+      "text": "Every citizen should have to do one year of community work before the age of 25."
+    },
+    {
+      "task": "policy",
+      "text": "Companies should be made to repair the products they sell for at least ten years."
+    },
+    {
+      "task": "policy",
+      "text": "Private cars should be banned from the centers of large cities."
+    },
+    {
+      "task": "policy",
+      "text": "Schools should start no earlier than ten in the morning."
+    },
+    {
+      "task": "policy",
+      "text": "Public libraries should replace half of their books with workshops, tools and shared equipment."
+    }
+  ],
+  "tasks": {
+    "agree": "Say how far you agree or disagree with the statement and explain your reasons. Consider ways in which the statement might or might not be true, and how they shape your view.",
+    "advice": "Say how far you agree or disagree with the recommendation and explain your reasons. Describe situations in which following it would or would not be a good idea, and how they shape your view.",
+    "claim": "Say how far you agree or disagree with the claim. Take on the strongest reasons or examples that could be used against your view.",
+    "views": "Say which view is closer to your own and explain why. Deal with both views as you develop your position.",
+    "reason": "Say how far you agree or disagree with the claim and with the reason it is based on.",
+    "policy": "Say what you think of the policy and explain your reasons. Consider what might happen if it were carried out, and how that shapes your view."
+  }
+}

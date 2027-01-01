@@ -6,8 +6,10 @@ import Install from "./Install";
 import Mountain from "./Mountain";
 import Practice from "./Practice";
 import SimilarTable from "./SimilarTable";
+import { speak } from "./speech";
 import * as storage from "./storage";
 import { Dialog, Icon, Select, Toggle } from "./ui";
+import Writing from "./Writing";
 import { allWords, buildColumns, cellId, entryId, FILTERS, groups, latestGrades, ORDERS, similarSets, tagsOn, wordNamed } from "./words";
 import "./App.css";
 
@@ -26,18 +28,6 @@ function placeSession() {
   return words.length ? { title: first === last ? `Group ${first}` : `Groups ${first}–${last}`, words, at: 0, flipped: false } : null;
 }
 
-function speak(text) {
-  if (window.WordPeakApp) { window.WordPeakApp.speak(text); return; } // the Android app has its own voice
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = "en-US";
-  voice.rate = 0.82;
-  // Some browser voices only work online.
-  if (!navigator.onLine) voice.voice = window.speechSynthesis.getVoices().find((entry) => entry.localService && entry.lang.startsWith("en")) ?? null;
-  window.speechSynthesis.speak(voice);
-}
-
 export default function App() {
   const [day, setDay] = useState(() => (placeDay >= 1 ? placeDay : storage.loadDay()));
   const [allGrades, setAllGrades] = useState(storage.loadGrades);
@@ -51,7 +41,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [focus, setFocus] = useState(TOP);
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState(["cards", "similar", "practice"].find((name) => name === place.get("tab")) ?? "mountain");
+  const [tab, setTab] = useState(["cards", "similar", "practice", "writing"].find((name) => name === place.get("tab")) ?? "mountain");
   const [session, setSession] = useState(placeSession);
   const [picked, setPicked] = useState(null); // the word chosen in the similar words table
   const [resetting, setResetting] = useState(null);
@@ -251,7 +241,7 @@ export default function App() {
     const { target } = event;
     if (target.closest?.(".confirm")) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    if (target.matches?.("textarea, select, input[type=search]")) {
+    if (target.matches?.("textarea, select, input[type=search], input[type=text]")) {
       if (key === "Escape" && target.id === "note") setOpen(false);
       return;
     }
@@ -314,60 +304,63 @@ export default function App() {
         <p className={inside ? "unseen" : "intro"}>Each day adds one new group and brings back every group before it. Grade each word green or red until the whole day is done.</p>
 
         <div className="card">
-          <div className="options">
-            <Select label="Filter words" value={filter} options={Object.entries(FILTERS)} onChange={(value) => { setFilter(value); setFocus(TOP); }} />
-            <Select label="Word order" value={order} options={Object.entries(ORDERS)} onChange={changeOrder} />
-            {canRearrange && <button type="button" onClick={() => changeOrder(order)}><Icon name="shuffle" size={15} /> {order === "color" ? "Sort again" : "Shuffle again"}</button>}
-            <Toggle label="Close definition when moving" checked={settings.closeOnMove} onChange={(value) => changeSetting("closeOnMove", value)} />
-            <Toggle label="Center definition" checked={settings.center} onChange={(value) => changeSetting("center", value)} />
-            <Toggle label="Show previous day's color" checked={settings.showPrevious} onChange={(value) => changeSetting("showPrevious", value)} />
-            <span className="resets">
-              <button type="button" disabled={!graded} onClick={() => setResetting("day")}>Reset day {day}</button>
-              <button type="button" disabled={!everGraded} onClick={() => setResetting("all")}>Reset everything</button>
-            </span>
-          </div>
+          {tab !== "writing" && <>
+            <div className="options">
+              <Select label="Filter words" value={filter} options={Object.entries(FILTERS)} onChange={(value) => { setFilter(value); setFocus(TOP); }} />
+              <Select label="Word order" value={order} options={Object.entries(ORDERS)} onChange={changeOrder} />
+              {canRearrange && <button type="button" onClick={() => changeOrder(order)}><Icon name="shuffle" size={15} /> {order === "color" ? "Sort again" : "Shuffle again"}</button>}
+              <Toggle label="Close definition when moving" checked={settings.closeOnMove} onChange={(value) => changeSetting("closeOnMove", value)} />
+              <Toggle label="Center definition" checked={settings.center} onChange={(value) => changeSetting("center", value)} />
+              <Toggle label="Show previous day's color" checked={settings.showPrevious} onChange={(value) => changeSetting("showPrevious", value)} />
+              <span className="resets">
+                <button type="button" disabled={!graded} onClick={() => setResetting("day")}>Reset day {day}</button>
+                <button type="button" disabled={!everGraded} onClick={() => setResetting("all")}>Reset everything</button>
+              </span>
+            </div>
 
-          <div className="day-picker">
-            <button type="button" onClick={() => changeDay(day - 1)} disabled={day === 1} aria-label="Previous day"><Icon name="arrowLeft" /></button>
-            <span>Day</span>
-            <Select label="Day" value={day} options={DAY_OPTIONS} onChange={changeDay} />
-            <span>of {LAST_DAY}</span>
-            <button type="button" onClick={() => changeDay(day + 1)} disabled={day === LAST_DAY} aria-label="Next day"><Icon name="arrowRight" /></button>
-          </div>
-          <input className="day-slider" type="range" min="1" max={LAST_DAY} value={day} onChange={(event) => changeDay(event.target.value)} aria-label="Day" />
+            <div className="day-picker">
+              <button type="button" onClick={() => changeDay(day - 1)} disabled={day === 1} aria-label="Previous day"><Icon name="arrowLeft" /></button>
+              <span>Day</span>
+              <Select label="Day" value={day} options={DAY_OPTIONS} onChange={changeDay} />
+              <span>of {LAST_DAY}</span>
+              <button type="button" onClick={() => changeDay(day + 1)} disabled={day === LAST_DAY} aria-label="Next day"><Icon name="arrowRight" /></button>
+            </div>
+            <input className="day-slider" type="range" min="1" max={LAST_DAY} value={day} onChange={(event) => changeDay(event.target.value)} aria-label="Day" />
 
-          <div className="sticky">
-            {tab !== "practice" && <div className="keys">
-              <span className="arrows" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
-              {keys.map(([key, label, action]) => (
-                <button key={key} type="button" data-key={key} disabled={!current} onClick={action}><kbd>{key}</kbd> {label}</button>
-              ))}
-            </div>}
-            <div className="progress">
-              <span className="known">{known} known</span>
-              <span className="forgot">{forgotten.length} to review</span>
-              <span>{total - graded} left</span>
-              <div className="bar" aria-hidden="true">
-                <i className="known" style={{ width: `${(known / total) * 100}%` }} />
-                <i className="forgot" style={{ width: `${(forgotten.length / total) * 100}%` }} />
+            <div className="sticky">
+              {tab !== "practice" && <div className="keys">
+                <span className="arrows" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
+                {keys.map(([key, label, action]) => (
+                  <button key={key} type="button" data-key={key} disabled={!current} onClick={action}><kbd>{key}</kbd> {label}</button>
+                ))}
+              </div>}
+              <div className="progress">
+                <span className="known">{known} known</span>
+                <span className="forgot">{forgotten.length} to review</span>
+                <span>{total - graded} left</span>
+                <div className="bar" aria-hidden="true">
+                  <i className="known" style={{ width: `${(known / total) * 100}%` }} />
+                  <i className="forgot" style={{ width: `${(forgotten.length / total) * 100}%` }} />
+                </div>
+                <span>{graded}/{total} graded</span>
               </div>
-              <span>{graded}/{total} graded</span>
             </div>
-          </div>
 
-          {graded === total && (
-            <div className="day-done">
-              <strong>Day {day} is fully graded.</strong>
-              {forgotten.length > 0 && <button type="button" onClick={() => { changeTab("cards"); setSession({ title: "To review", words: forgotten, at: 0, flipped: false }); }}>Go over the {forgotten.length} red</button>}
-              {day < LAST_DAY && <button type="button" className="primary" onClick={() => changeDay(day + 1)}>Climb to day {day + 1}</button>}
-            </div>
-          )}
+            {graded === total && (
+              <div className="day-done">
+                <strong>Day {day} is fully graded.</strong>
+                {forgotten.length > 0 && <button type="button" onClick={() => { changeTab("cards"); setSession({ title: "To review", words: forgotten, at: 0, flipped: false }); }}>Go over the {forgotten.length} red</button>}
+                {day < LAST_DAY && <button type="button" className="primary" onClick={() => changeDay(day + 1)}>Climb to day {day + 1}</button>}
+              </div>
+            )}
 
+          </>}
           <div className="tabs">
             <button type="button" aria-pressed={tab === "mountain"} onClick={() => changeTab("mountain")}><Icon name="mountain" size={16} /> Mountain</button>
             <button type="button" aria-pressed={tab === "cards"} onClick={() => changeTab("cards")}><Icon name="cards" size={16} /> Flashcards</button>
             <button type="button" aria-pressed={tab === "similar"} onClick={() => changeTab("similar")}><Icon name="list" size={16} /> Similar words</button>
             <button type="button" aria-pressed={tab === "practice"} onClick={() => changeTab("practice")}><Icon name="target" size={16} /> Practice</button>
+            {!inside && <button type="button" aria-pressed={tab === "writing"} onClick={() => changeTab("writing")}><Icon name="pen" size={16} /> Writing</button>}
             {(tab === "mountain" || tab === "similar") && (
               <label className="search">
                 <Icon name="search" size={15} />
@@ -406,6 +399,7 @@ export default function App() {
           {tab === "practice" && (
             <Practice memorized={allWords.filter((word) => latest[word.id]?.value === "g")} day={day} onForgot={(words) => gradeLatest(words, "r")} onOpenMountain={() => changeTab("mountain")} />
           )}
+          {tab === "writing" && <Writing />}
           {tab === "cards" && !session && (
             <Decks day={day} columns={columns} toReview={forgotten} bookmarked={dayWords.filter((word) => bookmarks.includes(word.word))} grades={grades} onStart={startSession} />
           )}

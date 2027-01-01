@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Learn the keys",
+    "step": "Basic",
+    "speed": 10,
+    "exact": 90,
+    "about": "All the keys, a few at a time, without looking down.",
+    "lessons": [
+      {
+        "title": "F, J, D and K",
+        "keys": "fjdk",
+        "kind": "keys",
+        "tip": "Rest your first fingers on F and J. Each of those keys has a small bump, so you can find it without looking.",
+        "words": "fd jk dk fj kd df kj jf fk dj"
+      },
+      {
+        "title": "S, L and A",
+        "keys": "sla",
+        "kind": "keys",
+        "tip": "Your hands now rest on A S D F and J K L. Go back to these keys after every letter.",
+        "words": "as ask asks all alas dad dads add adds fad fads fall falls flask flasks lad lads lass sad salad salads"
+      },
+      {
+        "title": "G and H",
+        "keys": "gh",
+        "kind": "keys",
+        "tip": "Reach inward with your first fingers, then go back to F and J.",
+        "words": "gas glad glass flag flags half hall halls has had hash shall flash dash gag gags sash slash lash flash"
+      },
+      {
+        "title": "E and I",
+        "keys": "ei",
+        "kind": "keys",
+        "tip": "Use your middle fingers: D goes up to E and K goes up to I.",
+        "words": "he she is if his like life side idea field feel leaf safe sale else less file high hide seek said shield legal ideal head likes edge fill skill hill desk shelf self failed slide easel"
+      },
+      {
+        "title": "R and U",
+        "keys": "ru",
+        "kind": "keys",
+        "tip": "Use your first fingers: F goes up to R and J goes up to U.",
+        "words": "are sure fire reader user rule used figure large girl sugar area radius rural higher larger guard hear regular fresh guide issue read rare dark shared failure huge ruler real ear"
+      },
+      {
+        "title": "T and Y",
+        "keys": "ty",
+        "kind": "keys",
+        "tip": "These are long reaches for your first fingers. Keep the other fingers on their home keys.",
+        "words": "that this they the there their date state study stay test letter later year yet style title daily at it its left right light faulty truth first easily early result just try sky strategy details salty guilty"
+      },
+      {
+        "title": "W, O, Q and P",
+        "keys": "woqp",
+        "kind": "keys",
+        "tip": "Ring fingers take W and O. Little fingers take Q and P.",
+        "words": "people world would quote quite power work word who two help paper support report proposal equal quiet purpose powerful opposite whole write those other today require square group hope step worry follow aware sorry show"
+      },
+      {
+        "title": "V, B, N and M",
+        "keys": "vbnm",
+        "kind": "keys",
+        "tip": "First fingers curl down to V, B, N and M.",
+        "words": "number believe government even never between problem human moment environment maybe above move being morning evening remember invent value brave member begin nothing important improve movement beyond summer union minimum"
+      },
+      {
+        "title": "C, X, Z, comma and full stop",
+        "keys": "cxz,.",
+        "kind": "keys",
+        "tip": "Put one space after a comma and after a full stop.",
+        "words": "because example exercise science except size zero citizen maximum complex exact next, text chance reduce realize, analyze focus. context expect crazy, recognize puzzle class. except, size. zero, exact. next. science."
+      },
+      {
+        "title": "Capital letters",
+        "kind": "lines",
+        "count": 5,
+        "tip": "Hold Shift with the hand that is not typing the letter.",
+        "lines": [
+          "Anna and Omar live in Lahore.",
+          "They met in May at King Street School.",
+          "Dr. Patel works in New York.",
+          "Is Kenya north of Zambia?",
+          "We flew from Tokyo to Rome in June.",
+          "Every Monday, Sara visits Uncle Ben.",
+          "The River Nile runs through Egypt.",
+          "Professor Quinn teaches Greek and Latin.",
+          "Her birthday is on the first of April.",
+          "Maria read a book about Isaac Newton."
+        ]
+      },
+      {
+        "title": "Numbers",
+        "kind": "lines",
+        "count": 5,
+        "tip": "Reach up from the home keys. Each finger takes the numbers above its own column.",
+        "lines": [
+          "In 1998 there were 24 teams and 350 players.",
+          "The room is 15 feet long and 12 feet wide.",
+          "Add 46 and 73 to get 119.",
+          "The train leaves at 8 and arrives at 10.",
+          "About 60 of the 85 seats were taken.",
+          "The bridge opened in 1937 and closed in 2024.",
+          "She ran 26 miles in 4 hours.",
+          "Page 307 has 9 questions.",
+          "The flight takes 13 hours and 45 minutes.",
+          "He was born in 1962 and died in 2018."
+        ]
+      },
+      {
+        "title": "Punctuation",
+        "kind": "lines",
+        "count": 5,
+        "tip": "The apostrophe is next to the semicolon, under your right little finger. Shift turns it into a quotation mark.",
+        "lines": [
+          "\"Why not?\" she asked.",
+          "It's late; let's go home.",
+          "He had one goal: to win.",
+          "Don't stop now - you're nearly there!",
+          "The plan (if it works) will save money.",
+          "\"Yes,\" he said, \"I'm sure.\"",
+          "Bring three things: a pen, paper and water.",
+          "The well-known writer didn't reply.",
+          "Is it true? Nobody knows; nobody asked.",
+          "The students' bags were in the teacher's car."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Common words",
+    "step": "Elementary",
+    "speed": 20,
+    "exact": 93,
+    "about": "The short words that make up about half of everything you write.",
+    "lessons": [
+      {
+        "title": "The most common words",
+        "kind": "words",
+        "tip": "Type each word in one movement, not letter by letter.",
+        "words": "the of and to in a is that it was for on are as with they be at one have this from by not but what all were we when your can said there use an each which she do how their if will"
+      },
+      {
+        "title": "More common words",
+        "kind": "words",
+        "tip": "Look at the next word while you finish this one.",
+        "words": "up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first been call who its now find long down day did get come made may part"
+      },
+      {
+        "title": "Everyday words",
+        "kind": "words",
+        "tip": "Keep an even beat. A steady rhythm is faster than short bursts.",
+        "words": "over new sound take only little work know place year live back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell follow came want show also around form three small"
+      },
+      {
+        "title": "Words with th, sh, ch and wh",
+        "kind": "words",
+        "tip": "Let the two letters run together as one movement.",
+        "words": "the their there this that these those three through think both other another with without truth health strength she should show share wish short shape fresh much such each which reach change choice check chance what when where while why whether white whole teach search"
+      },
+      {
+        "title": "Words with long endings",
+        "kind": "words",
+        "tip": "Learn the endings as one block: -tion, -ment, -ness, -ing, -able.",
+        "words": "action attention education question situation position nation information statement argument movement agreement development government happiness kindness illness weakness darkness reading writing thinking learning working nothing something being going able possible reasonable available suitable valuable"
+      },
+      {
+        "title": "Words with double letters",
+        "kind": "words",
+        "tip": "Press the same key twice with a light, quick touch.",
+        "words": "all will well still small across less success process possible discuss class need seem been between three agree too book good room soon choose letter better matter little written common summer recommend happen support appear apply opportunity different offer effect effort office address middle add correct current arrive carry sorry"
+      }
+    ]
+  },
+  {
+    "name": "Sentences",
+    "step": "Intermediate",
+    "speed": 28,
+    "exact": 95,
+    "about": "Plain sentences with capitals, commas and full stops.",
+    "lessons": [
+      {
+        "title": "A walk before work",
+        "kind": "text",
+        "text": "Nadia walks to work every morning. The trip takes forty minutes, but she does not mind. She passes a bakery, a small park and a row of old houses with blue doors. On cold days she walks faster. On warm days she stops to buy a peach from the man on the corner. By the time she reaches her desk, she is awake and ready to begin."
+      },
+      {
+        "title": "The lost key",
+        "kind": "text",
+        "text": "My brother loses his keys at least once a week. Last Sunday he looked for them in his coat, under the bed and behind the sofa. He even looked in the fridge. After an hour he gave up and asked a neighbor for help. She pointed at the front door and laughed. The key was still in the lock, where he had left it the night before."
+      },
+      {
+        "title": "How bread rises",
+        "kind": "text",
+        "text": "Bread needs only four things: flour, water, salt and yeast. The yeast is alive. It feeds on sugar in the flour and gives off a gas. The gas is trapped in the dough and makes it grow. That is why a baker leaves the dough to rest in a warm place. If the room is too cold, the yeast works slowly and the loaf stays flat."
+      },
+      {
+        "title": "A town without cars",
+        "kind": "text",
+        "text": "There are no cars on the island. People walk, ride bicycles or take a cart pulled by a horse. Visitors often say how quiet it is. They can hear birds, bells and the sea. The people who live there like the quiet too, but they also know its price. When the doctor is needed at night, she has to cycle across the island in the dark."
+      },
+      {
+        "title": "Learning to swim",
+        "kind": "text",
+        "text": "Ahmed was thirty when he learned to swim. At first he would not put his face in the water. His teacher never pushed him. She asked him to do one small thing in every lesson, and then to do it again. After two months he could float. After six months he swam across the pool. The hard part, he says, was not the water. It was starting."
+      },
+      {
+        "title": "Why we have time zones",
+        "kind": "text",
+        "text": "Towns once set their clocks by the sun. Noon in one town came a few minutes before noon in the next. Nobody cared, because nobody traveled fast enough to notice. Then came the railways. A train needs a timetable, and a timetable needs clocks that agree. So large areas began to share one time, and the map was cut into zones."
+      },
+      {
+        "title": "The second-hand bookshop",
+        "kind": "text",
+        "text": "The shop on Mill Lane sells only used books. The owner does not keep a list, and he does not know what he has. If you ask for a title, he waves at the shelves and wishes you luck. Most people leave with a book they did not come for. The owner says this is the whole point. A good bookshop, in his view, should be a little lost."
+      },
+      {
+        "title": "Rain on a tin roof",
+        "kind": "text",
+        "text": "When I was a child, we lived in a house with a tin roof. In the wet season the rain was so loud that we had to shout at dinner. Lessons stopped, phone calls stopped, and even the dog gave up barking. My mother used to say that the rain was the only guest who never let anyone else speak. I live in a quiet flat now, and I miss it."
+      }
+    ]
+  },
+  {
+    "name": "Essay paragraphs",
+    "step": "Upper intermediate",
+    "speed": 36,
+    "exact": 96,
+    "about": "Paragraphs built the way a GRE essay is built.",
+    "lessons": [
+      {
+        "title": "An introduction",
+        "kind": "text",
+        "text": "Many people believe that the best way to learn a subject is to teach it. There is some truth in this view. A person who has to explain an idea soon finds the gaps in his or her own understanding, and a good question from a student can expose a weakness that hours of private reading would never reveal. Nevertheless, teaching cannot replace the slow, patient work of learning the basics first. Someone who has never practiced a language, for example, has nothing to teach. I therefore agree that teaching deepens knowledge, but only when there is already some knowledge to deepen."
+      },
+      {
+        "title": "A reason and an example",
+        "kind": "text",
+        "text": "The strongest reason to support public libraries is that they give everyone an equal start. A family with little money cannot fill a house with books, and a child in that family may fall behind long before school begins. A library removes this barrier at a low cost. Consider a town that opens a small reading room next to a market. Parents who come to shop can leave their children there for an hour, and the children return home with stories instead of complaints. Nobody has been forced to do anything, yet the habit of reading has quietly spread from one street to the next."
+      },
+      {
+        "title": "The other side",
+        "kind": "text",
+        "text": "Critics of this policy raise a fair point. If a city spends more on trains, it must spend less on something else, and the roads are already in poor condition. However, this argument assumes that the two needs are separate. In fact, every person who takes a train is one person fewer on the road, so better trains also help those who drive. The objection would be stronger in a small town, where too few people would use the service to cover its cost. In a large and crowded city, on the other hand, the money spent on trains is also money saved on roads."
+      },
+      {
+        "title": "Cause and effect",
+        "kind": "text",
+        "text": "It is tempting to assume that when two things happen together, one of them must be the cause of the other. Sales of ice cream and cases of sunburn both rise in July, but nobody would claim that ice cream burns the skin. Hot weather explains both. The same mistake is harder to see when the subject is serious. If students who eat breakfast earn better grades, we might conclude that breakfast improves the mind. Perhaps it does. It is also possible that families with regular meals have regular bedtimes, quiet homes and more time to help with homework."
+      },
+      {
+        "title": "Two kinds of success",
+        "kind": "text",
+        "text": "A society that honors only its winners will soon run out of people who are willing to try. Most useful discoveries rest on a long series of failures, and most of those failures are never recorded. Although we remember the engineer whose bridge still stands, we learn just as much from the bridge that fell. For this reason, schools should praise careful effort as well as correct answers. This does not mean that results are unimportant. It means that a student who understands why an experiment failed has gained something that a lucky guess can never provide."
+      },
+      {
+        "title": "Leaders and experts",
+        "kind": "text",
+        "text": "Should a leader know more than the people he or she leads? In a small workshop, the answer may be yes, because the owner has to check every piece of work. In a hospital or a government, it is impossible. No single person can master medicine, law, finance and engineering. What matters in such a place is judgment: knowing whom to ask, how to test the answer, and when to change course. A leader who claims to know everything is more dangerous than one who admits to knowing little, since the first will not listen when something goes wrong."
+      },
+      {
+        "title": "Technology and attention",
+        "kind": "text",
+        "text": "Every new tool has been accused of making people lazy. Writing was supposed to weaken the memory, and the calculator was supposed to end arithmetic. These fears were not entirely foolish. We do remember fewer phone numbers than our grandparents did. What the critics missed is that time saved in one place can be spent in another. A student who no longer copies tables by hand can ask what the numbers mean. The real question, then, is not whether a tool replaces a skill, but whether we use the time it gives us for something better."
+      },
+      {
+        "title": "A conclusion",
+        "kind": "text",
+        "text": "In the end, the claim contains more truth than error. Competition does push people to work harder, and some of the finest achievements in science and art began as contests. Yet the examples above suggest that rivalry works best within limits. When the prize is too large, people hide their results, cut corners and stop helping one another. When there is no prize at all, some of them stop trying. A wise school or company will therefore use competition as a cook uses salt: enough to bring out what is already there, and never so much that nothing else can be tasted."
+      }
+    ]
+  },
+  {
+    "name": "GRE writing",
+    "step": "Advanced",
+    "speed": 45,
+    "exact": 97,
+    "about": "Long sentences, hard words and every kind of punctuation.",
+    "lessons": [
+      {
+        "title": "The uses of doubt",
+        "kind": "text",
+        "text": "Skepticism is often mistaken for cynicism, but the two attitudes lead in opposite directions. The cynic has already decided that every claim is false; the skeptic merely asks for evidence. This distinction matters in public debate, where it is easy to dismiss an inconvenient report as \"biased\" and go no further. A genuinely skeptical reader would ask harder questions. Who collected the data, and how? Would the conclusion survive if one assumption were removed? Such questions are tedious, and they rarely produce applause. Nevertheless, they are the only reliable protection against two equally seductive errors: believing everything that flatters us, and rejecting everything that does not."
+      },
+      {
+        "title": "Cities and memory",
+        "kind": "text",
+        "text": "When a city demolishes an old quarter, it loses more than buildings. Streets that grew haphazardly over centuries preserve a record of how people once traded, worshiped and quarreled; a planned boulevard, however elegant, preserves only the intentions of its planner. Advocates of preservation sometimes overstate this case, as if every crumbling wall were sacrosanct. It is not. A house without water or light is no monument to the families who were obliged to live in it. The sensible course lies somewhere between reverence and indifference: keep what is distinctive, repair what is useful, and let the rest make way for the living."
+      },
+      {
+        "title": "Chance in science",
+        "kind": "text",
+        "text": "Popular histories of science are fond of happy accidents: the spoiled dish, the stray spark, the forgotten sample. These anecdotes are appealing precisely because they seem to put discovery within everyone's reach. What they omit is the preparation that made the accident intelligible. Countless researchers had thrown away spoiled samples before one of them paused to ask what had spoiled them. Luck, in other words, distributes its gifts widely, but only a trained observer recognizes the gift. To conclude that training is superfluous would therefore be perverse; to conclude that a rigid plan is sufficient would be equally naive."
+      },
+      {
+        "title": "The price of convenience",
+        "kind": "text",
+        "text": "Convenience is seldom free, although the bill may arrive late and be addressed to someone else. A shopper who orders a single pen, delivered by morning, sees a low price and a cheerful message; the crowded roads, the discarded packaging and the exhausted driver are nowhere on the receipt. Economists have a prosaic term for costs of this kind, but the underlying idea is simple enough: a transaction can benefit both parties while harming a third. Whether the remedy should be a tax, a rule or a change in habits is debatable. That the harm exists, and that it is easy to ignore, is not."
+      },
+      {
+        "title": "Translating a poem",
+        "kind": "text",
+        "text": "No translation of a poem is ever complete, and the best translators are the first to concede the point. Fidelity to the meaning may ruin the music; fidelity to the music may distort the meaning. Some critics infer from this dilemma that poetry cannot be translated at all. Their conclusion is logical, yet it is refuted daily by readers who are moved by verses written in languages they cannot speak. Perhaps the word \"translation\" is itself misleading. A pianist does not \"translate\" a score: she performs it, and we accept that two performances may be utterly different without accusing either of being false."
+      },
+      {
+        "title": "Animals and language",
+        "kind": "text",
+        "text": "For decades, the debate over animal language was conducted as though there were only two possible answers. Either an ape that learned two hundred signs had acquired language, or it had merely learned an elaborate way to beg for fruit. Recent work has made this dichotomy look antiquated. Some species combine calls in a fixed order; others vary a call according to who is listening; still others learn local \"dialects\" from their elders. None of these abilities amounts to human speech. Taken together, however, they suggest that language is less a single, indivisible gift than an unusual assembly of skills whose components are widely shared."
+      },
+      {
+        "title": "The reluctant expert",
+        "kind": "text",
+        "text": "Experts are frequently criticized for their reluctance to give a plain answer. Ask an economist whether prices will rise, and you may receive a lecture on the conditions under which they might. This caution exasperates journalists, who need a headline by five o'clock, and it creates an opening for the confident amateur. Yet the hedged answer is usually the honest one. A forecast that admits its own limits can be tested, corrected and improved; a forecast delivered with absolute certainty can only be forgotten. If we reward audacity and penalize candor, we should not be surprised when our advisers become more audacious and less candid."
+      },
+      {
+        "title": "What museums owe us",
+        "kind": "text",
+        "text": "Should a museum please its visitors or challenge them? The question is usually posed as a choice between popularity and integrity, and it is usually answered with a shrug: \"a little of both.\" That reply is not wrong, but it is evasive. A more useful principle might be this: a museum should begin where its visitors are and refuse to leave them there. A familiar painting can be hung beside an obscure one that inspired it; a celebrated hero can be introduced through the letters of a disillusioned friend. Visitors who came for reassurance may depart with a question, which is the more durable souvenir."
+      }
+    ]
+  }
+]
